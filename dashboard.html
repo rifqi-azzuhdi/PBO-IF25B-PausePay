@@ -183,6 +183,19 @@
       document.getElementById("lencana-status").innerHTML =
         ikon(status === "aman" ? "cek" : "peringatan", 14) + " " + LABEL_STATUS[status];
     
+          // ---------- Kartu angka ----------
+      var aman = saldoAman(data);
+      var sisa = sisaLimit(data);
+      var elAman = document.getElementById("nilai-saldo-aman");
+      elAman.textContent = formatRupiah(aman);
+      elAman.style.color = aman < 0 ? "var(--coral-600)" : "";
+      document.getElementById("catatan-saldo-aman").textContent =
+        "Saldo " + formatRupiah(data.saldo) + " − disisihkan " + formatRupiah(data.disisihkan) + " − tagihan 30 hari.";
+
+      document.getElementById("nilai-sisa-limit").textContent = formatRupiah(sisa);
+      document.getElementById("catatan-sisa-limit").textContent =
+        "dari total " + formatRupiah(data.limitPaylater) + ".";
+    
     
 </body>
 </html>
