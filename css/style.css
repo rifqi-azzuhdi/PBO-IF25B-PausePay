@@ -511,3 +511,44 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 0.875rem;
   color: var(--ink-500);
 }
+
+/* ============================================================
+   Halaman landing (index.html)
+   ============================================================ */
+.warna-koral { color: var(--coral-500); }
+
+.hero {
+  display: grid;
+  align-items: center;
+  gap: 2rem;
+  padding: 3.5rem 0;
+}
+@media (min-width: 1024px) {
+  .hero { grid-template-columns: 1fr 1fr; padding: 5rem 0; }
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin-top: 1.25rem;
+}
+@media (min-width: 640px) { .hero h1 { font-size: 3rem; } }
+
+.hero .lead {
+  margin-top: 1rem;
+  font-size: 1.1rem;
+  color: var(--ink-500);
+  max-width: 28rem;
+}
+
+.aksi-hero {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.hero-teks .teks-kecil { margin-top: 1rem; }
+
+.hero-maskot { display: flex; justify-content: center; }
