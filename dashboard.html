@@ -196,6 +196,31 @@
       document.getElementById("catatan-sisa-limit").textContent =
         "dari total " + formatRupiah(data.limitPaylater) + ".";
     
-    
+          // ---------- Maskot & pesan ----------
+      var mood = moodDariStatus(status);
+      document.getElementById("maskot-status").innerHTML = maskot(mood, 120);
+      if (status === "aman") document.getElementById("pembungkus-maskot").classList.add("animasi-apung");
+      document.getElementById("maskot-sisi").innerHTML = maskot(mood, 40, "#E8A26D");
+      document.getElementById("maskot-kepala").innerHTML = maskot(mood, 34, "#E8A26D");
+      document.getElementById("maskot-pesan").innerHTML = maskot(mood, 44);
+      document.getElementById("poin-kepala").textContent = data.poin + " poin";
+
+      var judul, deskripsi, pesan;
+      if (status === "aman") {
+        judul = "Dompetmu aman terkendali 🎉";
+        deskripsi = "Saldo aman dan sisa limit masih lega. Terus jaga kebiasaan baikmu!";
+        pesan = "Dompetmu aman terkendali. Mantap!";
+      } else if (status === "waspada") {
+        judul = "Sedikit menipis, tapi masih bisa diatur";
+        deskripsi = "Coba cek tagihan terdekat atau tahan dulu barang yang belum perlu.";
+        pesan = "Hmm, hati-hati ya, lagi menipis.";
+      } else {
+        judul = "Yuk, pelan-pelan kita bereskan";
+        deskripsi = "Ada tagihan lewat tempo atau saldo aman minus. Fokus lunasi dulu, ya.";
+        pesan = "Kita perlu benahi dulu, pelan-pelan.";
+      }
+      document.getElementById("judul-maskot").textContent = judul;
+      document.getElementById("deskripsi-maskot").textContent = deskripsi;
+      document.getElementById("teks-pesan").textContent = pesan;
 </body>
 </html>
