@@ -171,3 +171,20 @@ button { font-family: inherit; cursor: pointer; }
   color: #fff;
   box-shadow: 0 4px 0 0 #8f2620;
 }
+
+.tombol-sekunder {
+  background-color: #fff;
+  color: var(--ink-900);
+  border: 2px solid var(--cream-200);
+}
+.tombol-sekunder:hover { border-color: var(--ink-300); background-color: var(--cream-50); }
+
+.tombol-hantu {
+  background: transparent;
+  color: var(--ink-700);
+}
+.tombol-hantu:hover { background-color: var(--cream-100); }
+
+.tombol-kecil { padding: 0.45rem 0.85rem; font-size: 0.85rem; border-radius: 0.75rem; gap: 0.4rem; }
+.tombol-besar { padding: 0.9rem 1.6rem; font-size: 1rem; border-radius: 1.1rem; gap: 0.6rem; }
+.tombol-penuh { width: 100%; }
