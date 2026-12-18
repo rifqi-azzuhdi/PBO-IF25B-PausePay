@@ -552,3 +552,23 @@ button { font-family: inherit; cursor: pointer; }
 .hero-teks .teks-kecil { margin-top: 1rem; }
 
 .hero-maskot { display: flex; justify-content: center; }
+
+.bagian { padding: 2.5rem 0; }
+
+.judul-bagian {
+  text-align: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 640px) { .judul-bagian { font-size: 1.875rem; } }
+
+.subjudul-bagian {
+  text-align: center;
+  color: var(--ink-500);
+  max-width: 36rem;
+  margin: 0.5rem auto 1.75rem;
+}
+
+.bagian .kartu h3 { margin-top: 0.75rem; font-weight: 800; }
+.bagian .kartu p { margin-top: 0.4rem; font-size: 0.875rem; color: var(--ink-500); }
