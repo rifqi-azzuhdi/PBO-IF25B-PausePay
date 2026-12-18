@@ -80,3 +80,25 @@ function resetData() {
     localStorage.removeItem(KUNCI_SESI);
   } catch (e) { /* abaikan */ }
 }
+
+/* Data contoh: Nadia, 21 tahun, mahasiswa kerja paruh waktu. */
+function dataContoh() {
+    return {
+      v: 1,
+      onboarded: true,
+      nama: "Nadia",
+      penghasilanPerJam: 25000,
+      modePenghasilan: "bulanan",
+      penghasilanBulanan: 2750000,
+      jamKerjaPerBulan: 110,
+      saldo: 1850000,
+      disisihkan: 600000,
+      limitPaylater: 4000000,
+      tagihan: [
+        { id: "b1", platform: "SPayLater", jumlah: 480000, jatuhTempo: isoDariHariIni(9), lunas: false },
+        { id: "b2", platform: "GoPayLater", jumlah: 260000, jatuhTempo: isoDariHariIni(2), lunas: false },
+        { id: "b3", platform: "SPayLater", jumlah: 350000, jatuhTempo: isoDariHariIni(24), lunas: false },
+        { id: "b4", platform: "Akulaku", jumlah: 150000, jatuhTempo: isoDariHariIni(-12), lunas: true }
+      ],
+    }
+}
