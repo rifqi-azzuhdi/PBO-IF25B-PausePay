@@ -319,3 +319,28 @@ button { font-family: inherit; cursor: pointer; }
 .navbar .merek { display: flex; align-items: center; gap: 0.6rem; }
 .navbar .merek .nama { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
 .navbar .merek .slogan { font-size: 0.7rem; color: var(--ink-500); }
+
+/* ---------- Shell aplikasi (sidebar + konten) ---------- */
+.cangkang {
+  display: flex;
+  min-height: 100dvh;
+}
+.sisi {
+  position: sticky;
+  top: 0;
+  height: 100dvh;
+  width: 15rem;
+  flex-shrink: 0;
+  display: none;
+  flex-direction: column;
+  border-right: 1px solid var(--cream-200);
+  background: var(--cream-50);
+  padding: 1.5rem 1rem;
+}
+@media (min-width: 768px) {
+  .sisi { display: flex; }
+}
+
+.sisi .merek { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.5rem; }
+.sisi .merek .nama { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
+.sisi .merek .slogan { font-size: 0.7rem; color: var(--ink-500); }
