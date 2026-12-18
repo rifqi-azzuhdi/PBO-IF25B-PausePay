@@ -50,3 +50,16 @@ function dataKosong() {
     kurangiAnimasi: false
   };
 }
+
+/* Baca data dari localStorage. Kalau kosong/rusak, pakai data kosong. */
+function muatData() {
+  try {
+    var mentah = localStorage.getItem(KUNCI_DATA);
+    if (!mentah) return dataKosong();
+    var data = JSON.parse(mentah);
+    // gabung dengan dataKosong supaya field baru tidak hilang
+    return Object.assign(dataKosong(), data);
+  } catch (e) {
+    return dataKosong();
+  }
+}
