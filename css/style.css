@@ -1,0 +1,44 @@
+/* ============================================================
+   PausePay — stylesheet utama
+   Ditulis CSS murni biar mudah dibaca & diubah.
+   ============================================================ */
+
+/* ---------- Variabel warna & ukuran ---------- */
+:root {
+  --cream-50: #fdfaf4;
+  --cream-100: #f8f2e7;
+  --cream-200: #efe6d5;
+  --ink-900: #1d2733;
+  --ink-700: #3c4a5a;
+  --ink-600: #4a5666;
+  --ink-500: #5d6b7d;
+  --ink-400: #8390a0;
+  --ink-300: #9aa7b6;
+
+  --teal-50: #e6f7f5;
+  --teal-100: #c2ece8;
+  --teal-300: #55c9c0;
+  --teal-500: #0f9b92;
+  --teal-600: #0b7d75;
+  --teal-700: #095f59;
+
+  --coral-50: #fff0ec;
+  --coral-100: #ffd9d0;
+  --coral-300: #ff9a85;
+  --coral-500: #e85d43;
+  --coral-600: #c74a33;
+  --coral-700: #a03a28;
+
+  --grape-50: #f2effc;
+  --grape-100: #e2dcf7;
+  --grape-300: #a893ea;
+  --grape-500: #7a5cd6;
+  --grape-600: #6248b3;
+  --grape-700: #4c3790;
+
+  --honey-50: #fff8e1;
+  --honey-100: #fdeab8;
+  --honey-300: #f7c948;
+  --honey-500: #e0a414;
+  --honey-600: #b78310;
+  --honey-700: #8f640c;
