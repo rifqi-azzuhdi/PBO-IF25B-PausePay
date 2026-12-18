@@ -755,3 +755,21 @@ button { font-family: inherit; cursor: pointer; }
 }
 .baris-tagihan .nama { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .baris-tagihan .jumlah { font-size: 0.875rem; color: var(--ink-500); }
+
+/* Pintasan cepat */
+.pintasan {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 2px solid var(--cream-200);
+  border-radius: 1rem;
+  padding: 1rem;
+  transition: transform 0.15s ease;
+}
+.pintasan:hover { transform: translateY(-3px); }
+.pintasan.kartu-teal { border-color: var(--teal-100); }
+.pintasan.kartu-koral { border-color: var(--coral-100); }
+.pintasan.kartu-grape { border-color: var(--grape-100); }
+.pintasan.kartu-honey { border-color: var(--honey-100); }
+.pintasan strong { display: block; color: var(--ink-900); }
+.pintasan small { display: block; font-size: 0.75rem; color: var(--ink-500); }
