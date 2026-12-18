@@ -622,3 +622,39 @@ button { font-family: inherit; cursor: pointer; }
 .cta-akhir h2 { margin-top: 1rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
 @media (min-width: 640px) { .cta-akhir h2 { font-size: 1.875rem; } }
 .cta-akhir p { margin: 0.5rem auto 1.5rem; max-width: 28rem; color: rgba(255, 255, 255, 0.7); }
+
+/* ============================================================
+   Halaman onboarding
+   ============================================================ */
+.halaman-tengah {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.kepala-onboarding {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.kepala-onboarding .merek { display: flex; align-items: center; gap: 0.5rem; }
+.kepala-onboarding .merek .nama { font-size: 1.25rem; font-weight: 800; letter-spacing: -0.02em; }
+
+.indikator-langkah {
+  list-style: none;
+  display: flex;
+  gap: 0.5rem;
+  margin: 1.5rem 0 2rem;
+  padding: 0;
+}
+.indikator-langkah li {
+  flex: 1;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--cream-200);
+  transition: background-color 0.2s ease;
+}
+.indikator-langkah li.aktif { background: var(--teal-500); }
+.indikator-langkah li.lewat { background: var(--teal-300); }
