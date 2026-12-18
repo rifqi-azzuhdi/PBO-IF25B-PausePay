@@ -255,3 +255,21 @@ function rekapPlatform(tagihan) {
     return { platform: platform, total: r.total, belumLunas: r.belumLunas, jumlah: r.jumlah };
   });
 }
+
+/* ------------------- Sesi timer (cooling-off) ------------------- */
+
+function muatSesi() {
+  try {
+    var mentah = localStorage.getItem(KUNCI_SESI);
+    return mentah ? JSON.parse(mentah) : null;
+  } catch (e) {
+    return null;
+  }
+}
+
+function simpanSesi(sesi) {
+  try {
+    if (sesi === null) localStorage.removeItem(KUNCI_SESI);
+    else localStorage.setItem(KUNCI_SESI, JSON.stringify(sesi));
+  } catch (e) { /* abaikan */ }
+}
