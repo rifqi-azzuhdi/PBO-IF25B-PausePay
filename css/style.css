@@ -658,3 +658,40 @@ button { font-family: inherit; cursor: pointer; }
 }
 .indikator-langkah li.aktif { background: var(--teal-500); }
 .indikator-langkah li.lewat { background: var(--teal-300); }
+
+.halaman-tengah .kartu h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.halaman-tengah .kartu .deskripsi { margin-top: 0.4rem; font-size: 0.875rem; color: var(--ink-500); }
+
+.baris-aksi {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 1.25rem;
+  gap: 0.75rem;
+}
+.baris-aksi.kanan { justify-content: flex-end; }
+
+.medan + .medan { margin-top: 0; }
+.kartu .grid { margin-top: 1rem; }
+.kartu .grup-pilih { margin-top: 1rem; }
+
+.ringkasan {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  border-radius: 0.75rem;
+  background: var(--teal-50);
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--teal-700);
+}
+.ringkasan svg { display: inline-block; }
+
+.peringatan {
+  margin-top: 1rem;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ink-500);
+}
