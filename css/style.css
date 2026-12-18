@@ -114,3 +114,26 @@ button { font-family: inherit; cursor: pointer; }
 
 .wadah-sempit { max-width: 42rem; }
 .wadah-lebar { max-width: 72rem; }
+
+/* ---------- Tombol ---------- */
+.tombol {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  line-height: 1;
+  border: none;
+  border-radius: 1rem;
+  padding: 0.7rem 1.25rem;
+  font-size: 0.95rem;
+  transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+  user-select: none;
+}
+.tombol:active { transform: translateY(2px); }
+.tombol:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none !important;
+}
