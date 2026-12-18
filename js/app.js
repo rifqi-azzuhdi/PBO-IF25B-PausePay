@@ -134,3 +134,18 @@ function formatRupiah(nilai) {
 function angkaDariTeks(teks) {
   return Number(String(teks).replace(/[^\d]/g, "")) || 0;
 }
+
+/* Tanggal hari ini format "YYYY-MM-DD" (pakai zona lokal). */
+function todayISO() {
+  var d = new Date();
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
+
+/* Tanggal "YYYY-MM-DD" n hari dari sekarang. */
+function isoDariHariIni(hari) {
+  var d = new Date();
+  d.setDate(d.getDate() + hari);
+  var pad = function (n) { return String(n).padStart(2, "0"); };
+  return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+}
