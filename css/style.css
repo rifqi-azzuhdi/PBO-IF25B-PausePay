@@ -344,3 +344,38 @@ button { font-family: inherit; cursor: pointer; }
 .sisi .merek { display: flex; align-items: center; gap: 0.6rem; padding: 0 0.5rem; }
 .sisi .merek .nama { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
 .sisi .merek .slogan { font-size: 0.7rem; color: var(--ink-500); }
+
+.nav { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 2rem; }
+.nav a {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  padding: 0.65rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.nav a:hover { background: #fff; box-shadow: var(--bayang-lembut); }
+.nav a .ikon { display: inline-flex; }
+
+.kartu-maskot {
+  margin-top: auto;
+  background: #fff;
+  border-radius: var(--radius-gelembung);
+  padding: 0.9rem;
+  box-shadow: var(--bayang-lembut);
+  display: flex;
+  gap: 0.6rem;
+  align-items: flex-start;
+}
+.kartu-maskot p { font-size: 0.75rem; color: var(--ink-700); line-height: 1.4; }
+
+.konten {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
