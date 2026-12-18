@@ -240,3 +240,18 @@ function pengeluaranBulanIni(pengeluaran) {
   var map = totalEmosi(pengeluaran);
   return DAFTAR_EMOSI.reduce(function (s, e) { return s + (map[e] || 0); }, 0);
 }
+
+/* Rekap tagihan per platform. */
+function rekapPlatform(tagihan) {
+  var map = {};
+  tagihan.forEach(function (t) {
+    if (!map[t.platform]) map[t.platform] = { total: 0, belumLunas: 0, jumlah: 0 };
+    map[t.platform].total += t.jumlah;
+    if (!t.lunas) map[t.platform].belumLunas += t.jumlah;
+    map[t.platform].jumlah += 1;
+  });
+  return Object.keys(map).map(function (platform) {
+    var r = map[platform];
+    return { platform: platform, total: r.total, belumLunas: r.belumLunas, jumlah: r.jumlah };
+  });
+}
