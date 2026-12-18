@@ -734,3 +734,11 @@ button { font-family: inherit; cursor: pointer; }
 .baris-judul-kartu h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; }
 .tautan { font-size: 0.875rem; font-weight: 700; color: var(--grape-600); }
 .tautan:hover { text-decoration: underline; }
+
+/* Baris grafik emosi */
+.baris-emosi { display: flex; align-items: center; gap: 0.75rem; }
+.baris-emosi .emoji { width: 2.25rem; text-align: center; font-size: 1.1rem; }
+.baris-emosi .label { width: 4rem; flex-shrink: 0; font-size: 0.75rem; font-weight: 700; color: var(--ink-700); text-transform: capitalize; }
+.baris-emosi .batang { flex: 1; height: 1rem; border-radius: 999px; background: var(--cream-100); overflow: hidden; }
+.baris-emosi .batang .isi { height: 100%; border-radius: 999px; transition: width 0.5s ease; display: block; }
+.baris-emosi .nilai { width: 6rem; flex-shrink: 0; text-align: right; font-size: 0.75rem; font-weight: 700; color: var(--ink-700); }
