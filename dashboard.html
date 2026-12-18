@@ -253,5 +253,34 @@
           daftarEmosi.appendChild(li);
         });
       }
+
+            // ---------- Tagihan terdekat ----------
+      var terdekat = tagihanTerdekat(data.tagihan, 3);
+      var daftarTagihan = document.getElementById("daftar-tagihan");
+      if (terdekat.length === 0) {
+        daftarTagihan.innerHTML =
+          '<li class="kotak-kosong">Tidak ada tagihan belum lunas. Lega banget 😮‍💨</li>';
+      } else {
+        daftarTagihan.innerHTML = "";
+        terdekat.forEach(function (b) {
+          var d = hariKe(b.jatuhTempo);
+          var teks, nada;
+          if (d < 0) { teks = "Lewat " + Math.abs(d) + " hari"; nada = "bahaya"; }
+          else if (d === 0) { teks = "Hari ini!"; nada = "bahaya"; }
+          else if (d <= 3) { teks = d + " hari lagi"; nada = "waspada"; }
+          else { teks = d + " hari lagi"; nada = "netral"; }
+          var li = document.createElement("li");
+          li.className = "baris-tagihan";
+          li.innerHTML =
+            '<div><p class="nama">' + b.platform + '</p><p class="tnum jumlah">' + formatRupiah(b.jumlah) + "</p></div>" +
+            '<span class="lencana' + (nada === "netral" ? "" : " lencana-" + nada) + '">' + teks + "</span>";
+          daftarTagihan.appendChild(li);
+        });
+      }
+
+      // ---------- Pintasan poin ----------
+      document.getElementById("pintasan-poin").textContent = data.poin + " poin hemat terkumpul.";
+    })();
+  </script>
 </body>
 </html>
