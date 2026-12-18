@@ -301,3 +301,17 @@ function maskot(mood, ukuran, bulu) {
   var opasitas = mood === "senang" ? 0.55 : 0.3;
   s += '<ellipse cx="36" cy="100" rx="10" ry="6" fill="#F28A7A" opacity="' + opasitas + '"/>';
   s += '<ellipse cx="124" cy="100" rx="10" ry="6" fill="#F28A7A" opacity="' + opasitas + '"/>';
+
+    if (mood === "tenang") {
+    s += '<circle cx="58" cy="82" r="7" fill="#2B2320"/>';
+    s += '<circle cx="102" cy="82" r="7" fill="#2B2320"/>';
+    s += '<circle cx="60.5" cy="79.5" r="2.2" fill="#fff"/>';
+    s += '<circle cx="104.5" cy="79.5" r="2.2" fill="#fff"/>';
+    s += '<ellipse cx="80" cy="102" rx="9" ry="6.5" fill="#2B2320"/>';
+    s += '<path d="M72 112 Q80 119 88 112" stroke="#2B2320" stroke-width="3.5" stroke-linecap="round" fill="none"/>';
+  } else if (mood === "senang") {
+    s += '<path d="M49 84 Q58 73 67 84" stroke="#2B2320" stroke-width="4.5" stroke-linecap="round" fill="none"/>';
+    s += '<path d="M93 84 Q102 73 111 84" stroke="#2B2320" stroke-width="4.5" stroke-linecap="round" fill="none"/>';
+    s += '<ellipse cx="80" cy="102" rx="9" ry="6.5" fill="#2B2320"/>';
+    s += '<path d="M66 110 Q80 128 94 110 Z" fill="#2B2320"/>';
+    s += '<path d="M73 118 Q80 123 87 118 Q80 126 73 118 Z" fill="#F28A7A"/>';
