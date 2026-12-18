@@ -288,3 +288,14 @@ button { font-family: inherit; cursor: pointer; }
 }
 .kepala-halaman h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
 .kepala-halaman p { margin-top: 0.4rem; font-size: 0.9rem; color: var(--ink-500); max-width: 40rem; }
+
+/* ---------- Grid ---------- */
+.grid { display: grid; gap: 1rem; }
+.grid-2 { grid-template-columns: 1fr; }
+.grid-3 { grid-template-columns: 1fr; }
+@media (min-width: 640px) {
+  .grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .grid-3 { grid-template-columns: repeat(3, 1fr); }
+}
+/* ---------- Daftar ---------- */
+.daftar { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.65rem; }
