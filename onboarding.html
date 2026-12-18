@@ -150,6 +150,34 @@
                 limit: document.getElementById("limit"),
                 peringatan: document.getElementById("peringatan-isi-ulang")
             };
+
+            el.maskotNav.innerHTML = maskot("senang", 42, "#E8A26D");
+            document.getElementById("ikon-nama").innerHTML = ikon("panah", 18);
+            document.getElementById("ikon-penghasilan").innerHTML = ikon("panah", 18);
+
+            if (data.onboarded) el.peringatan.hidden = false;
+
+            // Hitung penghasilan per jam efektif
+            function penghasilanEfektif() {
+                if (mode === "jam") return angkaDariTeks(el.penghasilanJam.value);
+                var bulanan = angkaDariTeks(el.penghasilanBulanan.value);
+                var jam = angkaDariTeks(el.jamKerja.value);
+                return jam > 0 ? Math.round(bulanan / jam) : 0;
+            }
+
+            function perbaruiRingkasan() {
+                var perJam = penghasilanEfektif();
+                if (perJam > 0) {
+                    el.ringkasanPenghasilan.hidden = false;
+                    el.ringkasanPenghasilan.innerHTML = 
+                        '<span id="ikon-ringkas"></span> Jadi penghasilanmu ± Rp' + perJam.toLocaleString("id-ID") + "/jam";
+                    var ikonRingkas = document.getElementById("ikon-ringkas");
+                    if (ikonRingkas) ikonRingkas.outerHTML = ikon("kilau", 18);
+                } else {
+                    el.ringkasanPenghasilan.hidden = true;
+                }
+                el.tombolPenghasilan.disabled = perJam <= 0;
+            }
         })
     </script>
 </body>
