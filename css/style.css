@@ -607,3 +607,18 @@ button { font-family: inherit; cursor: pointer; }
 .modul-panah { margin-left: auto; color: var(--ink-400); opacity: 0; transition: opacity 0.15s ease; display: inline-flex; }
 .modul-item:hover .modul-panah { opacity: 1; }
 .modul-item p { margin-top: 0.5rem; font-size: 0.875rem; color: var(--ink-600); }
+
+/* CTA akhir */
+.cta-akhir {
+  max-width: 42rem;
+  margin: 0 auto;
+  text-align: center;
+  background: var(--ink-900);
+  color: #fff;
+  border-radius: var(--radius-gelembung);
+  padding: 3rem 1.5rem;
+}
+.cta-akhir svg { margin: 0 auto; }
+.cta-akhir h2 { margin-top: 1rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+@media (min-width: 640px) { .cta-akhir h2 { font-size: 1.875rem; } }
+.cta-akhir p { margin: 0.5rem auto 1.5rem; max-width: 28rem; color: rgba(255, 255, 255, 0.7); }
