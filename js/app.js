@@ -158,3 +158,15 @@ function hariKe(iso) {
   var mulaiHariIni = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate());
   return Math.round((target.getTime() - mulaiHariIni.getTime()) / 86400000);
 }
+
+/* Konversi harga jadi jam kerja. */
+function hargaKeJamKerja(harga, penghasilanPerJam) {
+  if (penghasilanPerJam <= 0) return 0;
+  return harga / penghasilanPerJam;
+}
+
+/* Tampilkan jam kerja dengan maks 1 desimal: 12.5 -> "12,5". */
+function formatJam(jam) {
+  var bulat = Math.round(jam * 10) / 10;
+  return bulat.toLocaleString("id-ID", { maximumFractionDigits: 1 });
+}
