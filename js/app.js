@@ -198,3 +198,17 @@ function saldoAman(data) {
     .reduce(function (s, t) { return s + t.jumlah; }, 0);
   return data.saldo - data.disisihkan - jatuhDekat;
 }
+
+/* Status kesehatan keuangan: "aman", "waspada", "bahaya". */
+function statusKesehatan(data) {
+  var adaTelat = tagihanBelumLunas(data.tagihan).some(function (t) { return hariKe(t.jatuhTempo) < 0; });
+  if (adaTelat || saldoAman(data) <= 0) return "bahaya";
+
+  var sisa = sisaLimit(data);
+  var limitMenipis = data.limitPaylater > 0 && sisa / data.limitPaylater < BATAS_LIMIT_MENIPIS;
+  var saldoTipis = saldoAman(data) < data.penghasilanBulanan * 0.2;
+  if (limitMenipis || saldoTipis) return "waspada";
+  return "aman";
+}
+
+var LABEL_STATUS = { aman: "Aman", waspada: "Waspada", bahaya: "Bahaya" };
