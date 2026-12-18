@@ -24,3 +24,29 @@ var PESAN_TENANG = [
   "Jeda ini bukan larangan — cuma ruang buat mikir.",
   "Kamu udah kuat nahan diri sebelumnya. Kali ini juga bisa."
 ];
+
+/* ------------------- Penyimpanan (localStorage) ------------------- */
+
+/* Data kosong saat pertama kali dipakai. */
+function dataKosong() {
+  return {
+    v: 1,
+    onboarded: false,
+    nama: "",
+    penghasilanPerJam: 0,
+    modePenghasilan: "bulanan", // "bulanan" atau "jam"
+    penghasilanBulanan: 0,
+    jamKerjaPerBulan: 0,
+    saldo: 0,
+    disisihkan: 0,
+    limitPaylater: 0,
+    tagihan: [],       // {id, platform, jumlah, jatuhTempo, lunas}
+    riwayatJeda: [],   // {id, nama, url, harga, metode, mulai, hasil}
+    wishlist: [],      // {id, nama, url, harga, ditambah}
+    pengeluaran: [],   // {id, nama, harga, metode, emosi, tanggal, setelahJeda}
+    poin: 0,
+    poinDitukar: 0,
+    capaian: [],       // {id, label, emoji, tanggal}
+    kurangiAnimasi: false
+  };
+}
