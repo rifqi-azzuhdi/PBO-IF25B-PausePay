@@ -13,16 +13,18 @@
                 <p class="nama">PausePay</p>
             </div>
             <button id="tombol-lewati" class="tombol tombol-hantu tombol-kecil" type="button">
-                Lewati
+                Lewati · pakai data contoh
             </button>
         </div>
 
+        <!-- Indikator langkah -->
         <ol class="indikator-langkah" aria-label="Langkah onboarding">
             <li id="indikator-0" class="aktif"></li>
             <li id="indikator-1"></li>
             <li id="indikator-2"></li>
         </ol>
 
+        <!-- Langkah 1: nama -->
         <section id="langkah-nama" class="kartu animasi-naik">
             <h1>Halo! Siapa nama panggilanmu? 👋</h1>
             <p class="deskripsi">
@@ -39,6 +41,7 @@
             </div>
         </section>
 
+        <!-- Langkah 2: penghasilan -->
         <section id="langkah-penghasilan" class="kartu animasi-naik" hidden>
             <h1>Penghasilanmu sebesar apa? 💰</h1>
             <p class="deskripsi">
@@ -73,6 +76,36 @@
                 <button class="tombol tombol-utama" type="button" id="tombol-penghasilan">
                     Lanjut <span id="ikon-penghasilan"></span>
                 </button>
+            </div>
+        </section>
+
+        <!-- Langkah 3: dompet -->
+        <section id="langkah-dompet" class="kartu animasi-naik" hidden>
+            <h1>Kondisi dompetmu? 👛</h1>
+            <p class="deskripsi">
+                Angka-angka ini dipakai untuk menghitung saldo aman dan sisa limit PayLater. Semua data
+                tersimpan hanya di perangkatmu.
+            </p>
+            <div class="grid grid-2">
+                <div class="medan">
+                    <label for="saldo">Saldo sekarang (Rp)</label>
+                    <input id="saldo" type="text" inputmode="numeric" placeholder="1850000" />
+                    <p class="petunjuk">Di rekening/dompet digital</p>
+                </div>
+                <div class="medan">
+                    <label for="disisihkan">Dana wajib disisihkan (Rp)</label>
+                    <input id="disisihkan" type="text" inputmode="numeric" placeholder="600000" />
+                    <p class="petunjuk">Tabungan, sewa, cicilan tetap</p>
+                </div>
+                <div class="medan">
+                    <label for="limit">Total limit PayLater (Rp)</label>
+                    <input id="limit" type="text" inputmode="numeric" placeholder="4000000" />
+                    <p class="petunjuk">Gabungan semua platform</p>
+                </div>
+            </div>
+            <div class="baris-aksi">
+                <button class="tombol tombol-hantu" type="button" id="tombol-kembali-2">Kembali</button>
+                <button class="tombol tombol-koral" type="button" id="tombol-mulai">Mulai pakai PausePay 🎉</button>
             </div>
         </section>
     </main>
