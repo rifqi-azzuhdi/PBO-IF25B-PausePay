@@ -379,3 +379,21 @@ button { font-family: inherit; cursor: pointer; }
   display: flex;
   flex-direction: column;
 }
+
+/* Header mobile atas */
+.kepala-mobile {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--cream-200);
+  background: rgba(253, 250, 244, 0.9);
+  backdrop-filter: blur(8px);
+  padding: 0.75rem 1rem;
+}
+@media (min-width: 768px) { .kepala-mobile { display: none; } }
+.kepala-mobile .merek { display: flex; align-items: center; gap: 0.5rem; }
+.kepala-mobile .merek .nama { font-size: 1.1rem; font-weight: 800; }
+.kepala-mobile .poin { font-weight: 700; font-size: 0.875rem; color: var(--teal-700); }
