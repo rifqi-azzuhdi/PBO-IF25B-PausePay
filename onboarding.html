@@ -38,6 +38,43 @@
                 </button>
             </div>
         </section>
+
+        <section id="langkah-penghasilan" class="kartu animasi-naik" hidden>
+            <h1>Penghasilanmu sebesar apa? 💰</h1>
+            <p class="deskripsi">
+                Ini dipakai untuk mengubah harga barang jadi <strong>jam kerja</strong> - biar lebih terasa nilai uangnya.
+            </p>
+
+            <div class="grup-pilih" role="tablist" aria-label="Mode input penghasilan">
+                <button type="button" id="mode-bulanan" class="aktif" role="tab" aria-selected="true">Bulanan</button>
+                <button type="button" id="mode-jam" role="tab" aria-selected="false">Per jam</button>
+            </div>
+
+            <div class="grid grid-2" id="form-bulanan">
+                <div class="medan">
+                    <label for="penghasilan-bulanan">Penghasilan / uang saku per bulan (Rp)</label>
+                    <input id="penghasilan-bulanan" type="text" inputmode="numeric" placeholder="2750000" />
+                </div>
+                <div class="medan">
+                    <label for="jam-kerja">Jam kerja per bulan</label>
+                    <input id="jam-kerja" type="text" inputmode="numeric" value="110" placeholder="110" />
+                </div>
+            </div>
+
+            <div class="medan" id="form-jam" hidden>
+                <label for="penghasilan-jam">Penghasilan per jam (Rp)</label>
+                <input id="penghasilan-jam" type="text" inputmode="numeric" placeholder="25000" />
+            </div>
+
+            <p id="ringkasan-penghasilan" class="ringkasan" hidden></p>
+
+            <div class="baris-aksi">
+                <button class="tombol tombol-hantu" type="button" id="tombol-kembali-1">Kembali</button>
+                <button class="tombol tombol-utama" type="button" id="tombol-penghasilan">
+                    Lanjut <span id="ikon-penghasilan"></span>
+                </button>
+            </div>
+        </section>
     </main>
 </body>
 </html>
