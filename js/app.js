@@ -386,3 +386,19 @@ function tandaiNavAktif() {
     }
   });
 }
+
+/* Halaman yang butuh onboarding: kalau belum, lempar ke onboarding.html */
+function cekOnboarding() {
+  var data = muatData();
+  if (!data.onboarded) {
+    window.location.replace("onboarding.html");
+    return false;
+  }
+  return true;
+}
+
+/* Terapkan preferensi kurangi animasi ke elemen <html>. */
+function terapkanKurangiAnimasi() {
+  var data = muatData();
+  document.documentElement.classList.toggle("kurangi-animasi", !!data.kurangiAnimasi);
+}
