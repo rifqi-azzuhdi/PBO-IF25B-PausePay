@@ -725,3 +725,12 @@ button { font-family: inherit; cursor: pointer; }
 .kartu-maskot-besar .judul-maskot { font-size: 1.1rem; font-weight: 800; letter-spacing: -0.02em; }
 .kartu-maskot-besar .deskripsi-maskot { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ink-500); max-width: 28rem; }
 
+.baris-judul-kartu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+.baris-judul-kartu h2 { font-size: 1.125rem; font-weight: 800; letter-spacing: -0.02em; }
+.tautan { font-size: 0.875rem; font-weight: 700; color: var(--grape-600); }
+.tautan:hover { text-decoration: underline; }
