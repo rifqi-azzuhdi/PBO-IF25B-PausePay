@@ -149,3 +149,12 @@ function isoDariHariIni(hari) {
   var pad = function (n) { return String(n).padStart(2, "0"); };
   return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
 }
+
+/* Selisih hari dari hari ini ke tanggal "YYYY-MM-DD". Positif = belum jatuh tempo. */
+function hariKe(iso) {
+  var bagian = iso.split("-").map(Number);
+  var target = new Date(bagian[0], bagian[1] - 1, bagian[2]);
+  var sekarang = new Date();
+  var mulaiHariIni = new Date(sekarang.getFullYear(), sekarang.getMonth(), sekarang.getDate());
+  return Math.round((target.getTime() - mulaiHariIni.getTime()) / 86400000);
+}
