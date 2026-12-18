@@ -273,3 +273,31 @@ function simpanSesi(sesi) {
     else localStorage.setItem(KUNCI_SESI, JSON.stringify(sesi));
   } catch (e) { /* abaikan */ }
 }
+
+/* ------------------- Maskot beruang ------------------- */
+
+/* Kembalikan string SVG beruang PausePay dengan ekspresi tertentu. */
+function maskot(mood, ukuran, bulu) {
+  mood = mood || "tenang";
+  ukuran = ukuran || 120;
+  bulu = bulu || "#C98A5B";
+  var gelap = "#A86B40";
+  var moncong = "#FBEBD8";
+
+  var s = "";
+  s += '<svg width="' + ukuran + '" height="' + ukuran + '" viewBox="0 0 160 160" role="img" aria-label="Maskot PausePay: ' + mood + '">';
+
+  // telinga
+  s += '<circle cx="42" cy="42" r="24" fill="' + bulu + '"/>';
+  s += '<circle cx="118" cy="42" r="24" fill="' + bulu + '"/>';
+  s += '<circle cx="42" cy="42" r="12" fill="' + gelap + '"/>';
+  s += '<circle cx="118" cy="42" r="12" fill="' + gelap + '"/>';
+
+  // kepala & pipi
+  s += '<ellipse cx="80" cy="86" rx="58" ry="55" fill="' + bulu + '"/>';
+  s += '<ellipse cx="80" cy="102" rx="32" ry="26" fill="' + moncong + '"/>';
+
+  // pipi merona
+  var opasitas = mood === "senang" ? 0.55 : 0.3;
+  s += '<ellipse cx="36" cy="100" rx="10" ry="6" fill="#F28A7A" opacity="' + opasitas + '"/>';
+  s += '<ellipse cx="124" cy="100" rx="10" ry="6" fill="#F28A7A" opacity="' + opasitas + '"/>';
