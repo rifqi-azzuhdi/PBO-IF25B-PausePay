@@ -42,3 +42,13 @@
   --honey-500: #e0a414;
   --honey-600: #b78310;
   --honey-700: #8f640c;
+
+  --safe: #0f9b92;
+  --warn: #d97a10;
+  --danger: #cc3b30;
+
+  --radius-kartu: 1.25rem;
+  --radius-gelembung: 1.5rem;
+  --bayang-lembut: 0 2px 4px rgb(29 39 51 / 0.04), 0 8px 24px rgb(29 39 51 / 0.07);
+  --bayang-pop: 0 4px 8px rgb(29 39 51 / 0.08), 0 16px 40px rgb(29 39 51 / 0.12);
+}
