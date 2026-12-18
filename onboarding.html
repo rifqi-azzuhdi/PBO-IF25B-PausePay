@@ -217,7 +217,33 @@
                 simpanData(data);
                 window.location.href = "dashboard.html";
             }
-        })
+
+            el.tombolNama.addEventListener("click", function () { tampilkanLangkah("penghasilan"); });
+            el.inputNama.addEventListener("keydown", function (e) {
+                if (e.key === "Enter") tampilkanLangkah("penghasilan");
+            });
+
+            el.tombolKembali1.addEventListener("click", function () { tampilkanLangkah("nama"); });
+            el.tombolPenghasilan.addEventListener("click", function () { tampilkanLangkah("dompet"); });
+            el.tombolKembali2.addEventListener("click", function () { tampilkanLangkah("penghasilan"); });
+
+            el.modeBulanan.addEventListener("click", function () { setMode("bulanan"); });
+            el.modeJam.addEventListener("click", function () { setMode("jam"); });
+            [el.penghasilanBulanan, el.jamKerja, el.penghasilanJam].forEach(function (inp) {
+                inp.addEventListener("input", perbaruiRingkasan);
+            });
+
+            el.tombolMulai.addEventListener("click", mulai);
+
+            el.tombolLewati.addEventListener("click", function () {
+                simpanData(dataContoh());
+                window.location.href = "dashboard.html";
+            });
+
+            // State awal
+            tampilkanLangkah("nama");
+            setMode("bulanan");
+        })();
     </script>
 </body>
 </html>
