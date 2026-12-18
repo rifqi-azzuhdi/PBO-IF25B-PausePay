@@ -225,3 +225,31 @@ button { font-family: inherit; cursor: pointer; }
 .lencana-bahaya { background: var(--coral-50); color: var(--coral-700); border-color: var(--coral-100); }
 .lencana-grape { background: var(--grape-50); color: var(--grape-700); border-color: var(--grape-100); }
 .lencana-honey { background: var(--honey-50); color: var(--honey-700); border-color: var(--honey-100); }
+
+/* ---------- Form ---------- */
+.medan { display: flex; flex-direction: column; gap: 0.4rem; }
+.medan label { font-size: 0.875rem; font-weight: 700; color: var(--ink-700); }
+
+.medan input,
+.medan select,
+.masukan {
+  width: 100%;
+  border-radius: 0.75rem;
+  border: 2px solid var(--cream-200);
+  background: #fff;
+  padding: 0.65rem 0.85rem;
+  font-size: 0.95rem;
+  color: var(--ink-900);
+  font-family: inherit;
+  transition: border-color 0.15s ease;
+}
+.medan input:hover, .masukan:hover { border-color: var(--ink-300); }
+.medan input:focus, .masukan:focus {
+  border-color: var(--teal-500);
+  outline: none;
+}
+.medan input::placeholder { color: var(--ink-300); }
+
+.medan .petunjuk { font-size: 0.75rem; color: var(--ink-500); }
+.medan .galat { font-size: 0.75rem; font-weight: 600; color: var(--danger); }
+
