@@ -275,3 +275,16 @@ button { font-family: inherit; cursor: pointer; }
 .grup-pilih button:hover { background-color: var(--cream-100); }
 .grup-pilih button.aktif { background-color: var(--teal-500); color: #fff; }
 .grup-pilih.grup-koral button.aktif { background-color: var(--coral-500); }
+
+/* ---------- Judul halaman ---------- */
+.kepala-halaman { margin-bottom: 1.5rem; }
+.kepala-halaman .eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-500);
+  margin-bottom: 0.25rem;
+}
+.kepala-halaman h1 { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.kepala-halaman p { margin-top: 0.4rem; font-size: 0.9rem; color: var(--ink-500); max-width: 40rem; }
