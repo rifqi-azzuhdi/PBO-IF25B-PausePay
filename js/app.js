@@ -100,5 +100,23 @@ function dataContoh() {
         { id: "b3", platform: "SPayLater", jumlah: 350000, jatuhTempo: isoDariHariIni(24), lunas: false },
         { id: "b4", platform: "Akulaku", jumlah: 150000, jatuhTempo: isoDariHariIni(-12), lunas: true }
       ],
-    }
+      riwayatJeda: [
+        { id: "c1", nama: "Tumbler estetik 900ml", url: "https://tokodemolink.com/tumbler", harga: 89000, metode: "paylater", mulai: Date.now() - 86400000 * 6 }
+      ],
+      wishlist: [
+        { id: "w1", nama: "Sepatu lari diskon 40%", url: "https://tokodemolink.com/sepatu", harga: 620000, ditambah: Date.now() - 86400000 * 10 }
+      ],
+      pengeluaran: [
+        { id: "e1", nama: "Hoodie flash sale", harga: 210000, metode: "paylater", emosi: "fomo", tanggal: isoDariHariIni(-14), setelahJeda: true },
+        { id: "e2", nama: "Skincare restock", harga: 175000, metode: "saldo", emosi: "biasa saja", tanggal: isoDariHariIni(-8), setelahJeda: true },
+        { id: "e3", nama: "Bakso gebuk rasa rindu", harga: 35000, metode: "saldo", emosi: "stres", tanggal: isoDariHariIni(-4), setelahJeda: false }
+      ],
+      poin: 150,
+    poinDitukar: 0,
+    capaian: [
+      { id: "a1", label: "Menahan diri dari hoodie", emoji: " ", tanggal: isoDariHariIni(-6) },
+      { id: "a2", label: "Jeda tanpa beli 3x", emoji: " ", tanggal: isoDariHariIni(-2) }
+    ],
+    kurangiAnimasi: false
+  };
 }
