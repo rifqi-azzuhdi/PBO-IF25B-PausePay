@@ -212,3 +212,12 @@ function statusKesehatan(data) {
 }
 
 var LABEL_STATUS = { aman: "Aman", waspada: "Waspada", bahaya: "Bahaya" };
+
+/* Tagihan belum lunas terdekat, maksimal `jumlah`. */
+function tagihanTerdekat(tagihan, jumlah) {
+  jumlah = jumlah || 3;
+  return tagihanBelumLunas(tagihan)
+    .slice()
+    .sort(function (a, b) { return hariKe(a.jatuhTempo) - hariKe(b.jatuhTempo); })
+    .slice(0, jumlah);
+}
