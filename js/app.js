@@ -345,3 +345,16 @@ function moodDariStatus(status) {
   if (status === "waspada") return "waspada";
   return "sedih";
 }
+
+/* ------------------- Ikon SVG ------------------- */
+
+/* Kembalikan string SVG ikon sederhana (stroke, 24x24). */
+function ikon(nama, ukuran) {
+  ukuran = ukuran || 22;
+  var buka = '<svg width="' + ukuran + '" height="' + ukuran + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
+  var tutup = "</svg>";
+  var isi = {
+    rumah: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/>',
+    vault: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M12 10v4M10 12h4"/>',
+    kartu: '<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M2.5 10h19M6.5 15h4"/>',
+    hadiah: '<rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8h14v-8M12 8v12"/><path d="M12 8c-2-4-6-4-6-1.5S9 8 12 8ZM12 8c2-4 6-4 6-1.5S15 8 12 8Z"/>',
