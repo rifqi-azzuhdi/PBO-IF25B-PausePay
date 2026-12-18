@@ -178,6 +178,45 @@
                 }
                 el.tombolPenghasilan.disabled = perJam <= 0;
             }
+
+            function tampilkanLangkah(l) {
+                langkah = l;
+                el.nama.hidden = l !== "nama";
+                el.penghasilan.hidden = l !== "penghasilan";
+                el.dompet.hidden = l !== "dompet";
+                var urut = ["nama", "penghasilan", "dompet"];
+                var idx = urut.indexOf(l);
+                el.indikator.forEach(function (ind, i) {
+                    ind.classList.toggle("aktif", i === idx);
+                    ind.classList.toggle("lewat", i < idx);
+                });
+            }
+
+            function setMode(m) {
+                mode = m;
+                el.modeBulanan.classList.toggle("aktif", m === "bulanan");
+                el.modeJam.classList.toggle("aktif", m === "jam");
+                el.modeBulanan.setAttribute("aria-selected", m === "bulanan");
+                el.modeJam.setAttribute("aria-selected", m === "jam");
+                el.formBulanan.hidden = m !== "bulanan";
+                el.formJam.hidden = m !== "jam";
+                perbaruiRingkasan();
+            }
+
+            function mulai() {
+                var perJam = penghasilanEfektif();
+                data.nama = el.inputNama.value.trim() || "Kamu";
+                data.penghasilanPerJam = perJam;
+                data.modePenghasilan = mode;
+                data.penghasilanBulanan = mode === "bulanan" ? angkaDariTeks(el.penghasilanBulanan.value) : perJam * angkaDariTeks(el.jamKerja.value);
+                data.jamKerjaPerBulan = angkaDariTeks(el.jamKerja.value);
+                data.saldo = angkaDariTeks(el.saldo.value);
+                data.disisihkan = angkaDariTeks(el.disisihkan.value);
+                data.limitPaylater = angkaDariTeks(el.limit.value);
+                data.onboarded = true;
+                simpanData(data);
+                window.location.href = "dashboard.html";
+            }
         })
     </script>
 </body>
