@@ -572,3 +572,18 @@ button { font-family: inherit; cursor: pointer; }
 
 .bagian .kartu h3 { margin-top: 0.75rem; font-weight: 800; }
 .bagian .kartu p { margin-top: 0.4rem; font-size: 0.875rem; color: var(--ink-500); }
+
+/* Langkah cara kerja */
+.langkah {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 640px) { .langkah { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .langkah { grid-template-columns: repeat(4, 1fr); } }
+
+.langkah .nomor { font-size: 1.875rem; font-weight: 800; color: var(--coral-300); }
+.langkah h3 { margin-top: 0.5rem; font-weight: 800; }
