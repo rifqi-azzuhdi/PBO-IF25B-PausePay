@@ -205,3 +205,23 @@ button { font-family: inherit; cursor: pointer; }
 .kartu-koral { background: var(--coral-50); border-color: var(--coral-100); }
 .kartu-grape { background: var(--grape-50); border-color: var(--grape-100); }
 .kartu-honey { background: var(--honey-50); border-color: var(--honey-100); }
+
+/* ---------- Lencana (badge) ---------- */
+.lencana {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  border-radius: 999px;
+  border: 1px solid var(--cream-200);
+  padding: 0.3rem 0.7rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+  background: var(--cream-100);
+  color: var(--ink-700);
+}
+.lencana-aman { background: var(--teal-50); color: var(--teal-700); border-color: var(--teal-100); }
+.lencana-waspada { background: #fff3dd; color: var(--honey-700); border-color: var(--honey-100); }
+.lencana-bahaya { background: var(--coral-50); color: var(--coral-700); border-color: var(--coral-100); }
+.lencana-grape { background: var(--grape-50); color: var(--grape-700); border-color: var(--grape-100); }
+.lencana-honey { background: var(--honey-50); color: var(--honey-700); border-color: var(--honey-100); }
