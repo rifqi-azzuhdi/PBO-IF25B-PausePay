@@ -147,7 +147,7 @@
     </div>
   </nav>
 
-    <script src="js/app.js"></script>
+  <script src="js/app.js"></script>
   <script>
     (function () {
       if (!cekOnboarding()) return;
@@ -170,5 +170,19 @@
       document.getElementById("ikon-mulai-jeda").innerHTML = ikon("jam", 20);
       tandaiNavAktif();
       terapkanKurangiAnimasi();
+
+            // ---------- Sapa ----------
+      var sapa = ["Halo", "Hai", "Apa kabar"];
+      var kata = sapa[new Date().getDate() % sapa.length];
+      document.getElementById("teks-sapa").innerHTML =
+        kata + ', <strong>' + (data.nama || "Kamu") + "</strong> 👋";
+
+      // ---------- Lencana status ----------
+      var nada = status === "aman" ? "aman" : status === "waspada" ? "waspada" : "bahaya";
+      document.getElementById("lencana-status").className = "lencana lencana-" + nada;
+      document.getElementById("lencana-status").innerHTML =
+        ikon(status === "aman" ? "cek" : "peringatan", 14) + " " + LABEL_STATUS[status];
+    
+    
 </body>
 </html>
