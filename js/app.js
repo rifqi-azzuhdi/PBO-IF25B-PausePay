@@ -338,3 +338,10 @@ function maskot(mood, ukuran, bulu) {
   s += "</svg>";
   return s;
 }
+
+/* Petakan status keuangan ke ekspresi maskot. */
+function moodDariStatus(status) {
+  if (status === "aman") return "senang";
+  if (status === "waspada") return "waspada";
+  return "sedih";
+}
