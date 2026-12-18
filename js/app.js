@@ -16,3 +16,11 @@ var BATAS_LIMIT_MENIPIS = 0.3;           // 30% sisa limit dianggap menipis
 
 var DAFTAR_EMOSI = ["senang", "bosan", "stres", "fomo", "biasa saja"];
 var DAFTAR_METODE = ["saldo", "paylater"];
+
+var PESAN_TENANG = [
+  "Tarik napas dulu, ya. Kamu nggak harus buru-buru.",
+  "Promo bakal ada lagi, tapi dompetmu cuma satu.",
+  "Coba bayangin barang ini 3 bulan lagi. Masih kepakai?",
+  "Jeda ini bukan larangan — cuma ruang buat mikir.",
+  "Kamu udah kuat nahan diri sebelumnya. Kali ini juga bisa."
+];
