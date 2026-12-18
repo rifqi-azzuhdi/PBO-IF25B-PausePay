@@ -234,3 +234,9 @@ function totalEmosi(pengeluaran) {
     });
   return map;
 }
+
+/* Total pengeluaran bulan ini. */
+function pengeluaranBulanIni(pengeluaran) {
+  var map = totalEmosi(pengeluaran);
+  return DAFTAR_EMOSI.reduce(function (s, e) { return s + (map[e] || 0); }, 0);
+}
