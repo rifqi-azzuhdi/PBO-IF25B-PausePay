@@ -374,3 +374,15 @@ function ikon(nama, ukuran) {
   };
   return buka + (isi[nama] || "") + tutup;
 }
+
+/* ------------------- Bantuan halaman ------------------- */
+
+/* Tandai menu navigasi yang sedang aktif. Dipanggil setelah halaman dimuat. */
+function tandaiNavAktif() {
+  var halaman = window.location.pathname.split("/").pop() || "index.html";
+  document.querySelectorAll("[data-nav]").forEach(function (el) {
+    if (el.getAttribute("data-nav") === halaman) {
+      el.classList.add("aktif");
+    }
+  });
+}
