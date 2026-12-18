@@ -114,8 +114,8 @@ function dataContoh() {
       poin: 150,
     poinDitukar: 0,
     capaian: [
-      { id: "a1", label: "Menahan diri dari hoodie", emoji: " ", tanggal: isoDariHariIni(-6) },
-      { id: "a2", label: "Jeda tanpa beli 3x", emoji: " ", tanggal: isoDariHariIni(-2) }
+      { id: "a1", label: "Menahan diri dari hoodie", emoji: "💆‍♀️", tanggal: isoDariHariIni(-6) },
+      { id: "a2", label: "Jeda tanpa beli 3x", emoji: "🌱", tanggal: isoDariHariIni(-2) }
     ],
     kurangiAnimasi: false
   };
@@ -169,4 +169,11 @@ function hargaKeJamKerja(harga, penghasilanPerJam) {
 function formatJam(jam) {
   var bulat = Math.round(jam * 10) / 10;
   return bulat.toLocaleString("id-ID", { maximumFractionDigits: 1 });
+}
+
+/* Buat id unik sederhana. */
+function buatId(awalan) {
+  awalan = awalan || "";
+  var acak = Math.random().toString(36).slice(2, 10);
+  return awalan + Date.now().toString(36) + acak;
 }
