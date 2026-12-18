@@ -190,3 +190,11 @@ function sisaLimit(data) {
   var total = tagihanBelumLunas(data.tagihan).reduce(function (s, t) { return s + t.jumlah; }, 0);
   return Math.max(0, data.limitPaylater - total);
 }
+
+/* Saldo aman = saldo - disisihkan - tagihan belum lunas 30 hari ke depan. */
+function saldoAman(data) {
+  var jatuhDekat = tagihanBelumLunas(data.tagihan)
+    .filter(function (t) { return hariKe(t.jatuhTempo) <= HARI_JATUH_DEKAT; })
+    .reduce(function (s, t) { return s + t.jumlah; }, 0);
+  return data.saldo - data.disisihkan - jatuhDekat;
+}
