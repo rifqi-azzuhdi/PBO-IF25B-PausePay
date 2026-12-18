@@ -137,3 +137,37 @@ button { font-family: inherit; cursor: pointer; }
   transform: none;
   box-shadow: none !important;
 }
+
+.tombol-utama {
+  background-color: var(--teal-600);
+  color: #fff;
+  box-shadow: 0 4px 0 0 var(--teal-700);
+}
+.tombol-utama:hover { background-color: var(--teal-700); }
+
+.tombol-koral {
+  background-color: var(--coral-500);
+  color: #fff;
+  box-shadow: 0 4px 0 0 var(--coral-700);
+}
+.tombol-koral:hover { background-color: var(--coral-600); }
+
+.tombol-grape {
+  background-color: var(--grape-600);
+  color: #fff;
+  box-shadow: 0 4px 0 0 var(--grape-700);
+}
+.tombol-grape:hover { background-color: var(--grape-700); }
+
+.tombol-honey {
+  background-color: var(--honey-300);
+  color: var(--ink-900);
+  box-shadow: 0 4px 0 0 var(--honey-600);
+}
+.tombol-honey:hover { background-color: var(--honey-500); }
+
+.tombol-bahaya {
+  background-color: var(--danger);
+  color: #fff;
+  box-shadow: 0 4px 0 0 #8f2620;
+}
