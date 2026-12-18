@@ -63,3 +63,20 @@ function muatData() {
     return dataKosong();
   }
 }
+
+/* Simpan data ke localStorage. */
+function simpanData(data) {
+  try {
+    localStorage.setItem(KUNCI_DATA, JSON.stringify(data));
+  } catch (e) {
+    /* penyimpanan penuh / diblokir — abaikan */
+  }
+}
+
+/* Hapus semua data (reset). */
+function resetData() {
+  try {
+    localStorage.removeItem(KUNCI_DATA);
+    localStorage.removeItem(KUNCI_SESI);
+  } catch (e) { /* abaikan */ }
+}
