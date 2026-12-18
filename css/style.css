@@ -446,3 +446,17 @@ button { font-family: inherit; cursor: pointer; }
 .nav a.aktif[data-nav="paylater.html"] { background: var(--grape-50); border-color: var(--grape-300); }
 .nav a.aktif[data-nav="rewards.html"] { background: var(--honey-50); border-color: var(--honey-300); }
 .nav a.aktif[data-nav="settings.html"] { background: var(--cream-100); border-color: var(--ink-300); }
+
+/* ---------- Kartu angka ---------- */
+.kartu-angka .judul {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+.kartu-angka .nilai { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.02em; margin-top: 0.5rem; }
+.kartu-angka .catatan { font-size: 0.75rem; color: var(--ink-500); margin-top: 0.25rem; }
+
+/* ---------- Emoji ---------- */
+.emoji-besar { font-size: 2.5rem; line-height: 1; }
