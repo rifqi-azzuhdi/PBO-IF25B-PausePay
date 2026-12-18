@@ -177,3 +177,10 @@ function buatId(awalan) {
   var acak = Math.random().toString(36).slice(2, 10);
   return awalan + Date.now().toString(36) + acak;
 }
+
+/* ------------------- Hitung keuangan ------------------- */
+
+/* Tagihan yang belum lunas. */
+function tagihanBelumLunas(tagihan) {
+  return tagihan.filter(function (t) { return !t.lunas; });
+}
