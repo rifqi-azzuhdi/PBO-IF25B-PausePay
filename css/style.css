@@ -253,3 +253,25 @@ button { font-family: inherit; cursor: pointer; }
 .medan .petunjuk { font-size: 0.75rem; color: var(--ink-500); }
 .medan .galat { font-size: 0.75rem; font-weight: 600; color: var(--danger); }
 
+/* ---------- Grup pilihan (tab / radio) ---------- */
+.grup-pilih {
+  display: flex;
+  border: 2px solid var(--cream-200);
+  border-radius: 0.75rem;
+  padding: 0.25rem;
+  gap: 0.25rem;
+}
+.grup-pilih button {
+  flex: 1;
+  border: none;
+  background: transparent;
+  border-radius: 0.55rem;
+  padding: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+.grup-pilih button:hover { background-color: var(--cream-100); }
+.grup-pilih button.aktif { background-color: var(--teal-500); color: #fff; }
+.grup-pilih.grup-koral button.aktif { background-color: var(--coral-500); }
