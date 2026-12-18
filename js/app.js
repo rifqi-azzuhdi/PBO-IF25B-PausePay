@@ -120,3 +120,17 @@ function dataContoh() {
     kurangiAnimasi: false
   };
 }
+
+/* ------------------- Tanggal & angka ------------------- */
+
+/* Format angka jadi Rupiah: 1250000 -> "Rp1.250.000" */
+function formatRupiah(nilai) {
+  var bulat = Math.round(nilai);
+  var tanda = bulat < 0 ? "-" : "";
+  return tanda + "Rp" + Math.abs(bulat).toLocaleString("id-ID");
+}
+
+/* Ambil angka dari string input, buang karakter selain digit. */
+function angkaDariTeks(teks) {
+  return Number(String(teks).replace(/[^\d]/g, "")) || 0;
+}
