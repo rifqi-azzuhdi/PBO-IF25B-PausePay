@@ -315,3 +315,26 @@ function maskot(mood, ukuran, bulu) {
     s += '<ellipse cx="80" cy="102" rx="9" ry="6.5" fill="#2B2320"/>';
     s += '<path d="M66 110 Q80 128 94 110 Z" fill="#2B2320"/>';
     s += '<path d="M73 118 Q80 123 87 118 Q80 126 73 118 Z" fill="#F28A7A"/>';
+  } else if (mood === "waspada") {
+    s += '<path d="M48 70 L67 78" stroke="#2B2320" stroke-width="4" stroke-linecap="round"/>';
+    s += '<path d="M112 70 L93 78" stroke="#2B2320" stroke-width="4" stroke-linecap="round"/>';
+    s += '<circle cx="58" cy="86" r="7.5" fill="#fff"/>';
+    s += '<circle cx="102" cy="86" r="7.5" fill="#fff"/>';
+    s += '<circle cx="58" cy="86" r="4.5" fill="#2B2320"/>';
+    s += '<circle cx="102" cy="86" r="4.5" fill="#2B2320"/>';
+    s += '<ellipse cx="80" cy="102" rx="9" ry="6.5" fill="#2B2320"/>';
+    s += '<path d="M72 117 Q80 112 88 117" stroke="#2B2320" stroke-width="3.5" stroke-linecap="round" fill="none"/>';
+    s += '<path d="M126 60 Q132 70 126 74 Q120 70 126 60 Z" fill="#8FD3F4"/>';
+  } else { // sedih
+    s += '<path d="M48 84 Q58 90 68 84" stroke="#2B2320" stroke-width="4" stroke-linecap="round" fill="none"/>';
+    s += '<path d="M92 84 Q102 90 112 84" stroke="#2B2320" stroke-width="4" stroke-linecap="round" fill="none"/>';
+    s += '<circle cx="58" cy="92" r="4" fill="#2B2320"/>';
+    s += '<circle cx="102" cy="92" r="4" fill="#2B2320"/>';
+    s += '<ellipse cx="80" cy="102" rx="9" ry="6.5" fill="#2B2320"/>';
+    s += '<path d="M73 118 Q80 111 87 118" stroke="#2B2320" stroke-width="3.5" stroke-linecap="round" fill="none"/>';
+    s += '<path d="M48 100 Q52 108 48 111 Q44 108 48 100 Z" fill="#8FD3F4"/>';
+  }
+
+  s += "</svg>";
+  return s;
+}
