@@ -184,3 +184,9 @@ function buatId(awalan) {
 function tagihanBelumLunas(tagihan) {
   return tagihan.filter(function (t) { return !t.lunas; });
 }
+
+/* Sisa limit PayLater = total limit - tagihan belum lunas. */
+function sisaLimit(data) {
+  var total = tagihanBelumLunas(data.tagihan).reduce(function (s, t) { return s + t.jumlah; }, 0);
+  return Math.max(0, data.limitPaylater - total);
+}
