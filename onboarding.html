@@ -113,5 +113,44 @@
             Kamu sudah punya data tersimpan - mengisi ulang akan menimpanya.
         </p>
     </main>
+
+    <script>
+        (function () {
+            var data = muatData();
+            var langkah = "nama"; // nama | penghasilan | dompet
+            var mode = "bulanan";
+
+            var el = {
+                maskotNav: document.getElementById("maskot-nav"),
+                tombolLewati: document.getElementById("tombol-lewati"),
+                indikator: [
+                    document.getElementById("indikator-0"),
+                    document.getElementById("indikator-1"),
+                    document.getElementById("indikator-2")
+                ],
+                nama: document.getElementById("langkah-nama"),
+                penghasilan: document.getElementById("langkah-penghasilan"),
+                dompet: document.getElementById("langkah-dompet"),
+                inputNama: document.getElementById("nama"),
+                tombolNama: document.getElementById("tombol-nama"),
+                tombolKembali1: document.getElementById("tombol-kembali-1"),
+                tombolKembali2: document.getElementById("tombol-kembali-2"),
+                tombolPenghasilan: document.getElementById("tombol-penghasilan"),
+                tombolMulai: document.getElementById("tombol-mulai"),
+                modeBulanan: document.getElementById("mode-bulanan"),
+                modeJam: document.getElementById("mode-jam"),
+                formBulanan: document.getElementById("form-bulanan"),
+                formJam: document.getElementById("form-jam"),
+                penghasilanBulanan: document.getElementById("penghasilan-bulanan"),
+                jamKerja: document.getElementById("jam-kerja"),
+                penghasilanJam: document.getElementById("penghasilan-jam"),
+                ringkasanPenghasilan: document.getElementById("ringkasan-penghasilan"),
+                saldo: document.getElementById("saldo"),
+                disisihkan: document.getElementById("disisihkan"),
+                limit: document.getElementById("limit"),
+                peringatan: document.getElementById("peringatan-isi-ulang")
+            };
+        })
+    </script>
 </body>
 </html>
