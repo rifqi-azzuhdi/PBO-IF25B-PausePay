@@ -221,3 +221,16 @@ function tagihanTerdekat(tagihan, jumlah) {
     .sort(function (a, b) { return hariKe(a.jatuhTempo) - hariKe(b.jatuhTempo); })
     .slice(0, jumlah);
 }
+
+/* Total pengeluaran per label emosi (bulan ini). */
+function totalEmosi(pengeluaran) {
+  var sekarang = new Date();
+  var kunciBulan = sekarang.getFullYear() + "-" + String(sekarang.getMonth() + 1).padStart(2, "0");
+  var map = {};
+  pengeluaran
+    .filter(function (e) { return e.tanggal.indexOf(kunciBulan) === 0; })
+    .forEach(function (e) {
+      map[e.emosi] = (map[e.emosi] || 0) + e.harga;
+    });
+  return map;
+}
