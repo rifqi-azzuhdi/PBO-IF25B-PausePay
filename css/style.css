@@ -429,3 +429,20 @@ button { font-family: inherit; cursor: pointer; }
   color: var(--ink-500);
 }
 .nav-bawah a .ikon { display: inline-flex; }
+
+/* Warna aktif per menu (pakai data-nav + kelas aktif) */
+.nav a.aktif, .nav-bawah a.aktif { color: var(--teal-600); }
+.nav a.aktif[data-nav="vault.html"], .nav-bawah a.aktif[data-nav="vault.html"] { color: var(--coral-500); }
+.nav a.aktif[data-nav="paylater.html"], .nav-bawah a.aktif[data-nav="paylater.html"] { color: var(--grape-600); }
+.nav a.aktif[data-nav="rewards.html"], .nav-bawah a.aktif[data-nav="rewards.html"] { color: var(--honey-600); }
+.nav a.aktif[data-nav="settings.html"], .nav-bawah a.aktif[data-nav="settings.html"] { color: var(--ink-500); }
+
+/* Latar aktif di sidebar */
+.nav a.aktif {
+  background: var(--teal-50);
+  border-color: var(--teal-300);
+}
+.nav a.aktif[data-nav="vault.html"] { background: var(--coral-50); border-color: var(--coral-300); }
+.nav a.aktif[data-nav="paylater.html"] { background: var(--grape-50); border-color: var(--grape-300); }
+.nav a.aktif[data-nav="rewards.html"] { background: var(--honey-50); border-color: var(--honey-300); }
+.nav a.aktif[data-nav="settings.html"] { background: var(--cream-100); border-color: var(--ink-300); }
