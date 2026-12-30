@@ -64,6 +64,10 @@
                 kartuKosong.hidden = false;
                 return;
             }
+
+            document.getElementById("maskot-beli").innerHTML = maskot("tenang", 64);
+            document.getElementById("nama-beli").textContent = sesi.nama;
+            document.getElementById("harga-beli").textContent = formatRupiah(sesi.harga);
         });
     </script>
 </body>
