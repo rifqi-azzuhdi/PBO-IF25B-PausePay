@@ -68,6 +68,22 @@
             document.getElementById("maskot-beli").innerHTML = maskot("tenang", 64);
             document.getElementById("nama-beli").textContent = sesi.nama;
             document.getElementById("harga-beli").textContent = formatRupiah(sesi.harga);
+
+            // Tombol pilihan emosi
+            var pilihan = document.getElementById("pilihan-emosi");
+            DAFTAR_EMOSI.forEach(function (emosi) {
+                var tombol = document.createElement("button");
+                tombol.type = "button";
+                tombol.className = "pilihan";
+                tombol.textContent = emosi;
+                tombol.addEventListener("click", function () {
+                    emosiDipilih = emosi;
+                    pilihan.querySelectorAll("button").forEach(function (b) {
+                        b.classList.toggle("aktif", b === tombol);
+                    });
+                });
+                pilihan.appendChild(tombol);
+            }); 
         });
     </script>
 </body>
