@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,6 +26,7 @@
                     <p class="deskripsi">Yang penting keputusan ini diambil dengan sadar. Gimana rasanya sekarang?</p>
                 </div>
             </div>
+            
             <fieldset class="medan-emosi">
                 <legend>Label emosi (boleh apa adanya)</legend>
                 <div class="pilihan-emosi" id="pilihan-emosi"></div>
@@ -42,5 +43,65 @@
             <a class="tombol tombol-utama" href="vault.html" style="margin-top: 1rem;">Kembali ke Vault</a>
         </div>
     </main>
+
+    <script src="js/app.js"></script>
+    <script>
+        (function () {
+            if (!cekOnboarding()) return;
+            var data = muatData();
+
+            // Ambil sesi dari sessionStorage
+            var sesi = null;
+            try {
+                var mentah = sessionStorage.getItem("pausepay-beli");
+                if (mentah) sesi = JSON.parse(mentah);
+            } catch (e) {}
+
+            var kartuBeli = document.getElementById("kartu-beli");
+            var kartuKosong = document.getElementById("kartu-kosong");
+            var emosiDipilih = null;
+
+            if (!sesi) {
+                kartuBeli.hidden = true;
+                kartuKosong.hidden = false;
+                return;
+            }
+
+            document.getElementById("maskot-beli").innerHTML = maskot("tenang", 64);
+            document.getElementById("nama-beli").textContent = sesi.nama;
+            document.getElementById("harga-beli").textContent = formatRupiah(sesi.harga);
+
+            // Tombol pilihan emosi
+            var pilihan = document.getElementById("pilihan-emosi");
+            DAFTAR_EMOSI.forEach(function (emosi) {
+                var tombol = document.createElement("button");
+                tombol.type = "button";
+                tombol.className = "pilihan";
+                tombol.textContent = emosi;
+                tombol.addEventListener("click", function () {
+                    emosiDipilih = emosi;
+                    pilihan.querySelectorAll("button").forEach(function (b) {
+                        b.classList.toggle("aktif", b === tombol);
+                    });
+                });
+                pilihan.appendChild(tombol);
+            }); 
+
+            document.getElementById("tombol-simpan").addEventListener("click", function () {
+                data.pengeluaran.unshift({
+                    id: buatId("e"),
+                    nama: sesi.nama,
+                    harga: sesi.harga,
+                    metode: sesi.metode,
+                    emosi: emosiDipilih || "biasa saja",
+                    tanggal: todayISO(),
+                    setelahJeda: true
+                });
+                simpanData(data);
+                sessionStorage.removeItem("pausepay-beli");
+                window.location.href = "dashboard.html";
+            });
+        })();
+    </script>
 </body>
 </html>
