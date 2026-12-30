@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,6 +26,7 @@
                     <p class="deskripsi">Yang penting keputusan ini diambil dengan sadar. Gimana rasanya sekarang?</p>
                 </div>
             </div>
+            
             <fieldset class="medan-emosi">
                 <legend>Label emosi (boleh apa adanya)</legend>
                 <div class="pilihan-emosi" id="pilihan-emosi"></div>
@@ -43,6 +44,7 @@
         </div>
     </main>
 
+    <script src="js/app.js"></script>
     <script>
         (function () {
             if (!cekOnboarding()) return;
@@ -84,7 +86,22 @@
                 });
                 pilihan.appendChild(tombol);
             }); 
-        });
+
+            document.getElementById("tombol-simpan").addEventListener("click", function () {
+                data.pengeluaran.unshift({
+                    id: buatId("e"),
+                    nama: sesi.nama,
+                    harga: sesi.harga,
+                    metode: sesi.metode,
+                    emosi: emosiDipilih || "biasa saja",
+                    tanggal: todayISO(),
+                    setelahJeda: true
+                });
+                simpanData(data);
+                sessionStorage.removeItem("pausepay-beli");
+                window.location.href = "dashboard.html";
+            });
+        })();
     </script>
 </body>
 </html>
