@@ -42,5 +42,29 @@
             <a class="tombol tombol-utama" href="vault.html" style="margin-top: 1rem;">Kembali ke Vault</a>
         </div>
     </main>
+
+    <script>
+        (function () {
+            if (!cekOnboarding()) return;
+            var data = muatData();
+
+            // Ambil sesi dari sessionStorage
+            var sesi = null;
+            try {
+                var mentah = sessionStorage.getItem("pausepay-beli");
+                if (mentah) sesi = JSON.parse(mentah);
+            } catch (e) {}
+
+            var kartuBeli = document.getElementById("kartu-beli");
+            var kartuKosong = document.getElementById("kartu-kosong");
+            var emosiDipilih = null;
+
+            if (!sesi) {
+                kartuBeli.hidden = true;
+                kartuKosong.hidden = false;
+                return;
+            }
+        });
+    </script>
 </body>
 </html>
