@@ -871,3 +871,19 @@ button { font-family: inherit; cursor: pointer; }
 }
 .kotak-dampak .label { font-size: 0.875rem; font-weight: 700; color: var(--ink-700); }
 .kotak-dampak.terdampak { border-color: var(--coral-300); background: var(--coral-50); }
+
+.isi-dampak {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.isi-dampak small { font-size: 0.75rem; color: var(--ink-500); }
+.isi-dampak .tnum { font-size: 1.1rem; font-weight: 800; }
+.isi-dampak .kanan { text-align: right; }
+.isi-dampak .kanan small { color: var(--coral-600); }
+.isi-dampak .kanan .tnum { color: var(--coral-600); }
+.isi-dampak .panah { padding-bottom: 0.25rem; font-size: 1.1rem; font-weight: 700; color: var(--coral-500); }
+
+.kotak-dampak .selisih { margin-top: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--coral-700); }
