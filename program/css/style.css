@@ -861,3 +861,13 @@ button { font-family: inherit; cursor: pointer; }
 .kotak-jam-kerja .judul { font-size: 0.875rem; font-weight: 700; color: var(--coral-700); }
 .kotak-jam-kerja p { margin-top: 0.25rem; }
 .kotak-jam-kerja strong { font-size: 1.1rem; font-weight: 800; color: var(--coral-600); }
+
+/* Dampak pembelian */
+.dampak { margin-top: 1rem; }
+.kotak-dampak {
+  border: 2px solid var(--cream-200);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.kotak-dampak .label { font-size: 0.875rem; font-weight: 700; color: var(--ink-700); }
+.kotak-dampak.terdampak { border-color: var(--coral-300); background: var(--coral-50); }
