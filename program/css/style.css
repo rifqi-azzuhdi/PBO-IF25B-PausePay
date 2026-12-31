@@ -797,3 +797,15 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 0.875rem;
   color: var(--ink-500);
 }
+
+.cincin { position: relative; display: inline-flex; margin-top: 1.5rem; }
+.cincin .angka {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
