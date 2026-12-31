@@ -838,3 +838,14 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 0.875rem;
   color: var(--ink-500);
 }
+.aksi-selesai {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  width: 100%;
+  max-width: 24rem;
+}
+@media (min-width: 640px) {
+  .aksi-selesai { flex-direction: row; justify-content: center; }
+}
