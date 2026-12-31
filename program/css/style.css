@@ -850,3 +850,14 @@ button { font-family: inherit; cursor: pointer; }
   .aksi-selesai { flex-direction: row; justify-content: center; }
 }
 .catatan-poin { margin-top: 0.75rem; font-size: 0.75rem; color: var(--ink-500); }
+
+/* Kotak jam kerja */
+.kotak-jam-kerja {
+  margin-top: 1.25rem;
+  border-radius: var(--radius-gelembung);
+  background: var(--coral-50);
+  padding: 1rem;
+}
+.kotak-jam-kerja .judul { font-size: 0.875rem; font-weight: 700; color: var(--coral-700); }
+.kotak-jam-kerja p { margin-top: 0.25rem; }
+.kotak-jam-kerja strong { font-size: 1.1rem; font-weight: 800; color: var(--coral-600); }
