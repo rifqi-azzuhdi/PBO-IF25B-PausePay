@@ -849,3 +849,4 @@ button { font-family: inherit; cursor: pointer; }
 @media (min-width: 640px) {
   .aksi-selesai { flex-direction: row; justify-content: center; }
 }
+.catatan-poin { margin-top: 0.75rem; font-size: 0.75rem; color: var(--ink-500); }
