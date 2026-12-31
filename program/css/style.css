@@ -809,3 +809,12 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 800;
   letter-spacing: -0.02em;
 }
+
+.pesan-timer {
+  margin-top: 1.25rem;
+  min-height: 2.5rem;
+  max-width: 24rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
