@@ -818,3 +818,15 @@ button { font-family: inherit; cursor: pointer; }
   font-weight: 600;
   color: var(--ink-700);
 }
+
+.timer .tombol { margin-top: 1.25rem; }
+
+.tautan-batal {
+  margin-top: 1rem;
+  background: none;
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-500);
+}
+.tautan-batal:hover { color: var(--ink-700); text-decoration: underline; }
