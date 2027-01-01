@@ -910,3 +910,18 @@ button { font-family: inherit; cursor: pointer; }
 .kepala-beli .nama { font-weight: 700; }
 .kepala-beli .harga { font-size: 1.1rem; font-weight: 800; color: var(--coral-600); }
 .kepala-beli .deskripsi { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ink-500); }
+
+.medan-emosi { border: none; margin: 1.25rem 0 0; padding: 0; }
+.medan-emosi legend { font-size: 0.875rem; font-weight: 700; color: var(--ink-700); padding: 0; margin-bottom: 0.5rem; }
+.pilihan-emosi { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pilihan-emosi .pilihan {
+  border: 2px solid var(--cream-200);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  text-transform: capitalize;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
