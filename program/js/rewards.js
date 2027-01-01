@@ -79,5 +79,27 @@
                 daftarCapaian.appendChild(li);
             });
         }
+
+        // Voucer
+        document.getElementById("teks-simulasi").innerHTML =
+            '<span class="ikon-kilau">' + ikon("kilau", 14) + '</span> Voucer hanya simulasi — tidak membuka akun atau transaksi nyata.';
+
+        var daftarVoucer = document.getElementById("daftar-voucer");
+        daftarVoucer.innerHTML = "";
+        VOUCER.forEach(function (v) {
+            var bisa = data.poin >= v.biaya;
+            var kartu = document.createElement("div");
+            kartu.className = "kartu baris-voucer";
+            kartu.innerHTML =
+                '<span class="emoji">' + v.emoji + '</span>' +
+                '<div class="info"><p class="nama">' + v.nama + '</p><p class="deskripsi">' + v.deskripsi + "</p></div>" +
+                '<div class="kanan"><p class="tnum biaya">' + v.biaya + " poin</p>" +
+                '<button class="tombol tombol-honey tombol-kecil" ' + (bisa ? "" : "disabled") + ' data-id="' + v.id + '">Tukar</button></div>';
+            daftarVoucer.appendChild(kartu);
+
+            kartu.querySelector("button").addEventListener("click", function () { tukar(v); });
+        });
+
+        document.getElementById("poin-ditukar").textContent = data.poinDitukar;
     }
 })
