@@ -925,3 +925,9 @@ button { font-family: inherit; cursor: pointer; }
   text-transform: capitalize;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
+.pilihan-emosi .pilihan:hover { border-color: var(--ink-300); }
+.pilihan-emosi .pilihan.aktif {
+  border-color: var(--coral-500);
+  background: var(--coral-50);
+  color: var(--coral-700);
+}
