@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Habit & Reward — rayakan keputusan baikmu dengan poin hemat." />
+    <title>Reward — PausePay</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="cangkang">
+        <!-- Sidebar desktop -->
+        <aside class="sisi">
+            <div class="merek">
+                <span id="maskot-sisi"></span>
+                <div>
+                    <p class="nama">PausePay</p>
+                    <p class="slogan">jeda sebelum bayar</p>
+                </div>
+            </div>
+            <nav class="nav" aria-label="Navigasi utama">
+                <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-nav-dashboard"></span> Dashboard</a>
+                <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-nav-vault"></span> Vault</a>
+                <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-nav-paylater"></span> PayLater</a>
+                <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-nav-rewards"></span> Reward</a>
+                <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-nav-settings"></span> Pengaturan</a>
+            </nav>
+            <div class="kartu-maskot">
+                <span id="maskot-pesan"></span>
+                <p id="teks-pesan"></p>
+            </div>
+        </aside>
+
+        <!-- Konten -->
+        <div class="konten">
+            <header class="kepala-mobile">
+                <div class="merek">
+                    <span id="maskot-kepala"></span>
+                    <p class="nama">PausePay</p>
+                </div>
+                <p class="poin tnum" id="poin-kepala"></p>
+            </header>
+
+            <main class="utama">
+                <div class="wadah wadah-lebar">
+                    <div class="kepala-halaman">
+                        <p class="eyebrow">Modul</p>
+                        <h1>Habit &amp; Reward Room</h1>
+                        <p>Rayakan setiap keputusan kecil yang baik. Konsisten menahan diri itu juga prestasi.</p>
+                    </div>
+
+                    <!-- Kartu poin -->
+                    <div class="grid" style="grid-template-columns: 1fr;">
+                        <div class="grid grid-3">
+                            <div class="kartu kartu-honey">
+                                <div class="baris-poin">
+                                    <span class="emoji-besar">⭐</span>
+                                    <div>
+                                        <p class="label-poin">Poin hemat</p>
+                                        <p class="tnum nilai-poin" id="nilai-poin"></p>
+                                    </div>
+                                </div>
+                                <p class="teks-kecil" style="margin-top: 0.5rem;">+50 per pembelian yang dibatalkan setelah jeda.</p>
+                            </div>
+                            <div class="kartu" style="grid-column: span 2;">
+                                <div class="baris-maskot">
+                                    <span id="maskot-senang"></span>
+                                    <div>
+                                        <p class="teks-nahan" id="teks-nahan"></p>
+                                        <p class="deskripsi-nahan" id="teks-total-nahan"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-2" style="margin-top: 1.5rem;">
+                        <!-- Pencapaian harian -->
+                        <div class="kartu">
+                            <div class="kepala-halaman" style="margin-bottom: 1rem;">
+                                <h1 style="font-size: 1.125rem;">Pencapaian harian</h1>
+                                <p>Satu cap per hari, cukup.</p>
+                            </div>
+                            <div class="kotak-capaian">
+                                <div>
+                                    <p class="judul-capaian" id="judul-capaian"></p>
+                                    <p class="deskripsi-capaian">Berhasil menahan satu godaan belanja di Vault.</p>
+                                </div>
+                                <span class="lencana" id="lencana-capaian"></span>
+                            </div>
+                            <ul class="daftar" id="daftar-capaian" style="margin-top: 1rem;"></ul>
+                        </div>
+
+                        <!-- Tukar poin -->
+                        <div>
+                            <div class="kepala-halaman" style="margin-bottom: 0.75rem;">
+                                <h1 style="font-size: 1.125rem;">Tukar jadi voucer investasi</h1>
+                                <p class="teks-simulasi" id="teks-simulasi"></p>
+                            </div>
+                            <div class="daftar" id="daftar-voucer"></div>
+                            <p class="teks-kecil" style="margin-top: 0.75rem;">Poin yang sudah ditukar: <strong class="tnum" id="poin-ditukar"></strong> poin.</p>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Navigasi bawah mobile -->
+    <nav class="nav-bawah" aria-label="Navigasi utama">
+        <div class="dalam">
+            <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-bawah-dashboard"></span> Dashboard</a>
+            <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-bawah-vault"></span> Vault</a>
+            <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-bawah-paylater"></span> PayLater</a>
+            <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-bawah-rewards"></span> Reward</a>
+            <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-bawah-settings"></span> Pengaturan</a>
+        </div>
+    </nav>
+
+    <!-- Notifikasi tukar -->
+    <div class="notifikasi animasi-pop" id="notifikasi" role="status" hidden></div>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
