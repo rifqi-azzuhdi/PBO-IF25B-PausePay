@@ -942,3 +942,15 @@ button { font-family: inherit; cursor: pointer; }
 .baris-maskot { display: flex; align-items: flex-start; gap: 0.75rem; }
 .baris-maskot .teks-nahan { font-weight: 800; }
 .baris-maskot .deskripsi-nahan { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ink-500); }
+
+.kotak-capaian {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 1rem;
+  background: var(--cream-100);
+  padding: 1rem;
+}
+.kotak-capaian .judul-capaian { font-weight: 800; }
+.kotak-capaian .deskripsi-capaian { font-size: 0.875rem; color: var(--ink-500); }
