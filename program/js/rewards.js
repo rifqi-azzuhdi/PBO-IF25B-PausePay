@@ -31,4 +31,10 @@
     tandaiNavAktif();
     terapkanKurangiAnimasi();
 
+    document.getElementById("maskot-sisi").innerHTML = maskot("senang", 40, "#E8A26D");
+    document.getElementById("maskot-kepala").innerHTML = maskot("senang", 34, "#E8A26D");
+    document.getElementById("maskot-pesan").innerHTML = maskot("senang", 44);
+    document.getElementById("poin-kepala").textContent = data.poin + " poin";
+    document.getElementById("teks-pesan").textContent = "Nahan diri itu keren, lho.";
+    document.getElementById("maskot-senang").innerHTML = maskot("senang", 72);
 })
