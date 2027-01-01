@@ -902,3 +902,105 @@ button { font-family: inherit; cursor: pointer; }
 }
 .baris-riwayat .nama { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .baris-riwayat .jumlah { font-size: 0.875rem; color: var(--ink-500); }
+
+/* ============================================================
+   Halaman beli.html (catat pembelian)
+   ============================================================ */
+.kepala-beli { display: flex; align-items: flex-start; gap: 0.75rem; }
+.kepala-beli .nama { font-weight: 700; }
+.kepala-beli .harga { font-size: 1.1rem; font-weight: 800; color: var(--coral-600); }
+.kepala-beli .deskripsi { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ink-500); }
+
+.medan-emosi { border: none; margin: 1.25rem 0 0; padding: 0; }
+.medan-emosi legend { font-size: 0.875rem; font-weight: 700; color: var(--ink-700); padding: 0; margin-bottom: 0.5rem; }
+.pilihan-emosi { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.pilihan-emosi .pilihan {
+  border: 2px solid var(--cream-200);
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--ink-700);
+  text-transform: capitalize;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+}
+.pilihan-emosi .pilihan:hover { border-color: var(--ink-300); }
+.pilihan-emosi .pilihan.aktif {
+  border-color: var(--coral-500);
+  background: var(--coral-50);
+  color: var(--coral-700);
+}
+
+/* ============================================================
+   Halaman Habit & Reward
+   ============================================================ */
+.baris-poin { display: flex; align-items: center; gap: 0.75rem; }
+.baris-poin .label-poin { font-size: 0.875rem; font-weight: 700; color: var(--honey-700); }
+.baris-poin .nilai-poin { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.02em; }
+
+.baris-maskot { display: flex; align-items: flex-start; gap: 0.75rem; }
+.baris-maskot .teks-nahan { font-weight: 800; }
+.baris-maskot .deskripsi-nahan { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ink-500); }
+
+.kotak-capaian {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  border-radius: 1rem;
+  background: var(--cream-100);
+  padding: 1rem;
+}
+.kotak-capaian .judul-capaian { font-weight: 800; }
+.kotak-capaian .deskripsi-capaian { font-size: 0.875rem; color: var(--ink-500); }
+
+.baris-capaian {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--cream-200);
+  border-radius: 1rem;
+  padding: 0.65rem 1rem;
+}
+.baris-capaian .emoji { font-size: 1.25rem; }
+.baris-capaian .label { flex: 1; font-weight: 700; }
+.baris-capaian .tanggal { font-size: 0.75rem; color: var(--ink-500); }
+
+.teks-simulasi {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--warn);
+}
+.teks-simulasi .ikon-kilau { display: inline-flex; }
+
+.baris-voucer { display: flex; align-items: center; gap: 0.75rem; }
+.baris-voucer .emoji { font-size: 1.875rem; }
+.baris-voucer .info { flex: 1; min-width: 0; }
+.baris-voucer .info .nama { font-weight: 800; }
+.baris-voucer .info .deskripsi { font-size: 0.75rem; color: var(--ink-500); }
+.baris-voucer .kanan { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
+.baris-voucer .biaya { font-size: 0.875rem; font-weight: 800; color: var(--honey-700); }
+
+/* Notifikasi tukar */
+.notifikasi {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 6rem;
+  z-index: 50;
+  max-width: 28rem;
+  margin: 0 auto;
+  border-radius: 1rem;
+  background: var(--ink-900);
+  color: #fff;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--bayang-pop);
+}
+@media (min-width: 640px) { .notifikasi { bottom: 2rem; } }
+.notifikasi .judul { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+.notifikasi .judul svg { color: var(--honey-300); }
+.notifikasi .isi { margin-top: 0.25rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.8); }
