@@ -954,3 +954,15 @@ button { font-family: inherit; cursor: pointer; }
 }
 .kotak-capaian .judul-capaian { font-weight: 800; }
 .kotak-capaian .deskripsi-capaian { font-size: 0.875rem; color: var(--ink-500); }
+
+.baris-capaian {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  border: 1px solid var(--cream-200);
+  border-radius: 1rem;
+  padding: 0.65rem 1rem;
+}
+.baris-capaian .emoji { font-size: 1.25rem; }
+.baris-capaian .label { flex: 1; font-weight: 700; }
+.baris-capaian .tanggal { font-size: 0.75rem; color: var(--ink-500); }
