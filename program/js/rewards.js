@@ -3,7 +3,7 @@
    Poin hemat, pencapaian harian, dan tukar voucer simulasi.
    ============================================================ */
 
-   (function () {
+(function () {
     if (!cekOnboarding()) return;
 
     var data = muatData();
@@ -14,4 +14,21 @@
         { id: "v-sbn", nama: "SBN ritel Rp25.000", emoji: "🏦", biaya: 300, deskripsi: "Simulasi: sisihkan Rp25.000 untuk SBN ritel." },
         { id: "v-saham", nama: "Saham starter Rp10.000", emoji: "💹", biaya: 250, deskripsi: "Simulasi: belajar investasi saham dari Rp10.000." }
     ];
-   })
+
+    // ---------- Ikon & navigasi ---------
+    var isiIkon = {
+        "ikon-nav-dashboard": ["rumah", 20], "ikon-nav-vault": ["vault", 20],
+        "ikon-nav-paylater": ["kartu", 20], "ikon-nav-rewards": ["hadiah", 20],
+        "ikon-nav-settings": ["setelan", 20],
+        "ikon-bawah-dashboard": ["rumah", 21], "ikon-bawah-vault": ["vault", 21],
+        "ikon-bawah-paylater": ["kartu", 21], "ikon-bawah-rewards": ["hadiah", 21],
+        "ikon-bawah-settings": ["setelan", 21]
+    };
+    Object.keys(isiIkon).forEach(function (id) {
+        var node = document.getElementById(id);
+        if (node) node.innerHTML = ikon(isiIkon[id][0], isiIkon[id][1]);
+    });
+    tandaiNavAktif();
+    terapkanKurangiAnimasi();
+
+})
