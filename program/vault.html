@@ -51,5 +51,23 @@
             <h1>Cooling-Off Vault</h1>
             <p>Tempat mendinginkan keputusan belanja. Kasih jeda 15 menit — bukan larangan, cuma ruang buat mikir jernih.</p>
           </div>
+
+          <!-- Timer berjalan -->
+          <section id="panel-timer" hidden>
+            <div class="kartu tengah timer">
+              <div class="animasi-napas"><span id="maskot-timer"></span></div>
+              <h2 id="judul-timer">Tarik napas…</h2>
+              <p class="deskripsi-timer" id="deskripsi-timer"></p>
+              <div class="cincin" id="cincin-timer">
+                <svg id="svg-timer" width="180" height="180" viewBox="0 0 180 180" aria-hidden="true"></svg>
+                <span class="angka tnum" id="angka-timer">15:00</span>
+              </div>
+              <p class="pesan-timer" id="pesan-timer" aria-live="polite"></p>
+              <button class="tombol tombol-koral tombol-besar" id="tombol-pilih" type="button" disabled>
+                Tombol beli belum aktif
+              </button>
+              <button class="tautan-batal" id="tombol-batalkan-jeda" type="button">Batalkan jeda &amp; kembali</button>
+            </div>
+          </section>
 </body>
 </html>
