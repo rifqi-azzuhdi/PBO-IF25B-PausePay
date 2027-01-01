@@ -902,3 +902,11 @@ button { font-family: inherit; cursor: pointer; }
 }
 .baris-riwayat .nama { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .baris-riwayat .jumlah { font-size: 0.875rem; color: var(--ink-500); }
+
+/* ============================================================
+   Halaman beli.html (catat pembelian)
+   ============================================================ */
+.kepala-beli { display: flex; align-items: flex-start; gap: 0.75rem; }
+.kepala-beli .nama { font-weight: 700; }
+.kepala-beli .harga { font-size: 1.1rem; font-weight: 800; color: var(--coral-600); }
+.kepala-beli .deskripsi { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ink-500); }
