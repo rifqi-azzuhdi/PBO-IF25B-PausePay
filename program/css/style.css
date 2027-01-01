@@ -938,3 +938,7 @@ button { font-family: inherit; cursor: pointer; }
 .baris-poin { display: flex; align-items: center; gap: 0.75rem; }
 .baris-poin .label-poin { font-size: 0.875rem; font-weight: 700; color: var(--honey-700); }
 .baris-poin .nilai-poin { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.02em; }
+
+.baris-maskot { display: flex; align-items: flex-start; gap: 0.75rem; }
+.baris-maskot .teks-nahan { font-weight: 800; }
+.baris-maskot .deskripsi-nahan { margin-top: 0.25rem; font-size: 0.875rem; color: var(--ink-500); }
