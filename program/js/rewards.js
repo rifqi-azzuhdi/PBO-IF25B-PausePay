@@ -37,4 +37,20 @@
     document.getElementById("poin-kepala").textContent = data.poin + " poin";
     document.getElementById("teks-pesan").textContent = "Nahan diri itu keren, lho.";
     document.getElementById("maskot-senang").innerHTML = maskot("senang", 72);
+
+    // ---------- Render ---------
+    function renderSemua() {
+        // Poin
+        document.getElementById("nilai-poin").textContent = data.poin;
+        document.getElementById("poin-kepala").textContent = data.poin + " poin";
+
+        // Statistik menahan diri
+        var batalTotal = data.riwayatJeda.filter(function (c) { return c.hasil === "batal"; }).length;
+        var uangDitahan = data.riwayatJeda
+            .filter(function (c) { return c.hasil === "batal"; })
+            .reduce(function (s, c) { return s + c.harga; }, 0);
+        document.getElementById("teks-nahan").textContent = "Kamu udah nahan diri " + batalTotal + "×";
+        document.getElementById("teks-total-nahan").innerHTML =
+            "Total ± <strong class='tnum'>" + uangDitahan.toLocaleString("id-ID") + "</strong> rupiah yang berhasil kamu tahan. Nggak buru-buru itu keren.";
+    }
 })
