@@ -783,3 +783,122 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 0.875rem;
   color: var(--ink-500);
 }
+
+/* ============================================================
+   Halaman Vault (timer & form)
+   ============================================================ */
+.tengah { text-align: center; display: flex; flex-direction: column; align-items: center; }
+.tengah svg { margin: 0 auto; }
+
+.timer h2 { margin-top: 0.75rem; font-size: 1.5rem; font-weight: 800; letter-spacing: -0.02em; }
+.deskripsi-timer {
+  margin-top: 0.25rem;
+  max-width: 28rem;
+  font-size: 0.875rem;
+  color: var(--ink-500);
+}
+
+.cincin { position: relative; display: inline-flex; margin-top: 1.5rem; }
+.cincin .angka {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.pesan-timer {
+  margin-top: 1.25rem;
+  min-height: 2.5rem;
+  max-width: 24rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-700);
+}
+
+.timer .tombol { margin-top: 1.25rem; }
+
+.tautan-batal {
+  margin-top: 1rem;
+  background: none;
+  border: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--ink-500);
+}
+.tautan-batal:hover { color: var(--ink-700); text-decoration: underline; }
+
+/* Ringkasan selesai */
+.deskripsi-selesai {
+  margin-top: 0.25rem;
+  max-width: 28rem;
+  font-size: 0.875rem;
+  color: var(--ink-500);
+}
+.aksi-selesai {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 1.25rem;
+  width: 100%;
+  max-width: 24rem;
+}
+@media (min-width: 640px) {
+  .aksi-selesai { flex-direction: row; justify-content: center; }
+}
+.catatan-poin { margin-top: 0.75rem; font-size: 0.75rem; color: var(--ink-500); }
+
+/* Kotak jam kerja */
+.kotak-jam-kerja {
+  margin-top: 1.25rem;
+  border-radius: var(--radius-gelembung);
+  background: var(--coral-50);
+  padding: 1rem;
+}
+.kotak-jam-kerja .judul { font-size: 0.875rem; font-weight: 700; color: var(--coral-700); }
+.kotak-jam-kerja p { margin-top: 0.25rem; }
+.kotak-jam-kerja strong { font-size: 1.1rem; font-weight: 800; color: var(--coral-600); }
+
+/* Dampak pembelian */
+.dampak { margin-top: 1rem; }
+.kotak-dampak {
+  border: 2px solid var(--cream-200);
+  border-radius: 1rem;
+  padding: 1rem;
+}
+.kotak-dampak .label { font-size: 0.875rem; font-weight: 700; color: var(--ink-700); }
+.kotak-dampak.terdampak { border-color: var(--coral-300); background: var(--coral-50); }
+
+.isi-dampak {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
+}
+.isi-dampak small { font-size: 0.75rem; color: var(--ink-500); }
+.isi-dampak .tnum { font-size: 1.1rem; font-weight: 800; }
+.isi-dampak .kanan { text-align: right; }
+.isi-dampak .kanan small { color: var(--coral-600); }
+.isi-dampak .kanan .tnum { color: var(--coral-600); }
+.isi-dampak .panah { padding-bottom: 0.25rem; font-size: 1.1rem; font-weight: 700; color: var(--coral-500); }
+
+.kotak-dampak .selisih { margin-top: 0.5rem; font-size: 0.75rem; font-weight: 600; color: var(--coral-700); }
+
+/* Baris riwayat */
+.baris-riwayat {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  border: 1px solid var(--cream-200);
+  border-radius: 1rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  box-shadow: var(--bayang-lembut);
+}
+.baris-riwayat .nama { font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.baris-riwayat .jumlah { font-size: 0.875rem; color: var(--ink-500); }
