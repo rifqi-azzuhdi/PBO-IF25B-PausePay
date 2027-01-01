@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Cooling-Off Vault — jeda 15 menit sebelum checkout." />
+  <title>Vault — PausePay</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div class="cangkang">
+    <!-- Sidebar desktop -->
+    <aside class="sisi">
+      <div class="merek">
+        <span id="maskot-sisi"></span>
+        <div>
+          <p class="nama">PausePay</p>
+          <p class="slogan">jeda sebelum bayar</p>
+        </div>
+      </div>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-nav-dashboard"></span> Dashboard</a>
+        <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-nav-vault"></span> Vault</a>
+        <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-nav-paylater"></span> PayLater</a>
+        <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-nav-rewards"></span> Reward</a>
+        <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-nav-settings"></span> Pengaturan</a>
+      </nav>
+      <div class="kartu-maskot">
+        <span id="maskot-pesan"></span>
+        <p id="teks-pesan"></p>
+      </div>
+    </aside>
+
+    <!-- Konten -->
+    <div class="konten">
+      <header class="kepala-mobile">
+        <div class="merek">
+          <span id="maskot-kepala"></span>
+          <p class="nama">PausePay</p>
+        </div>
+        <p class="poin tnum" id="poin-kepala"></p>
+      </header>
+
+      <main class="utama">
+        <div class="wadah wadah-sempit">
+          <div class="kepala-halaman">
+            <p class="eyebrow">Fitur utama</p>
+            <h1>Cooling-Off Vault</h1>
+            <p>Tempat mendinginkan keputusan belanja. Kasih jeda 15 menit — bukan larangan, cuma ruang buat mikir jernih.</p>
+          </div>
+
+          <!-- Timer berjalan -->
+          <section id="panel-timer" hidden>
+            <div class="kartu tengah timer">
+              <div class="animasi-napas"><span id="maskot-timer"></span></div>
+              <h2 id="judul-timer">Tarik napas…</h2>
+              <p class="deskripsi-timer" id="deskripsi-timer"></p>
+              <div class="cincin" id="cincin-timer">
+                <svg id="svg-timer" width="180" height="180" viewBox="0 0 180 180" aria-hidden="true"></svg>
+                <span class="angka tnum" id="angka-timer">15:00</span>
+              </div>
+              <p class="pesan-timer" id="pesan-timer" aria-live="polite"></p>
+              <button class="tombol tombol-koral tombol-besar" id="tombol-pilih" type="button" disabled>
+                Tombol beli belum aktif
+              </button>
+              <button class="tautan-batal" id="tombol-batalkan-jeda" type="button">Batalkan jeda &amp; kembali</button>
+            </div>
+          </section>
+
+          <!-- Ringkasan setelah jeda selesai -->
+          <section id="panel-selesai" hidden>
+            <div class="kartu tengah animasi-pop">
+              <span id="maskot-selesai"></span>
+              <h2>Jeda selesai 🌿</h2>
+              <p class="deskripsi-selesai" id="deskripsi-selesai"></p>
+              <div class="aksi-selesai">
+                <button class="tombol tombol-sekunder" id="tombol-batal" type="button">
+                  <span id="ikon-batal"></span> Batalkan
+                </button>
+                <button class="tombol tombol-sekunder" id="tombol-wishlist" type="button">
+                  <span id="ikon-wishlist"></span> Simpan ke wishlist
+                </button>
+                <button class="tombol tombol-koral" id="tombol-beli" type="button">Tetap beli</button>
+              </div>
+              <p class="catatan-poin">Batalkan = dapat <span class="lencana lencana-honey">+50 poin</span> hemat.</p>
+            </div>
+          </section>
+
+          <!-- Form barang -->
+          <section id="panel-form" hidden>
+            <div class="kartu">
+              <h2>Barang apa yang menggoda? 🛒</h2>
+              <p class="deskripsi">Isi data barangnya. Tautan hanya disimpan, tidak kami buka atau telusuri.</p>
+
+              <div class="medan" style="margin-top: 1.25rem;">
+                <label for="nama-barang">Nama barang</label>
+                <input id="nama-barang" type="text" placeholder="Misal: Sepatu lari diskon 40%" />
+              </div>
+              <div class="medan" style="margin-top: 1rem;">
+                <label for="tautan">Tautan produk (opsional)</label>
+                <input id="tautan" type="url" inputmode="url" placeholder="https://…" />
+              </div>
+
+              <div class="grid grid-2" style="margin-top: 1rem;">
+                <div class="medan">
+                  <label for="harga">Harga (Rp)</label>
+                  <input id="harga" type="text" inputmode="numeric" placeholder="620000" />
+                </div>
+                <div class="medan">
+                  <label>Mau bayar pakai apa?</label>
+                  <div class="grup-pilih grup-koral" id="grup-metode">
+                    <button type="button" data-metode="saldo" class="aktif">Saldo</button>
+                    <button type="button" data-metode="paylater">PayLater</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="kotak-jam-kerja" id="kotak-jam-kerja" hidden>
+                <p class="judul">Waktu kamu sepadan 💭</p>
+                <p>Barang ini setara <strong id="jam-kerja"></strong> jam kerja kamu.</p>
+              </div>
+
+              <div class="grid grid-2 dampak" id="grid-dampak" hidden>
+                <div class="kotak-dampak" id="dampak-saldo">
+                  <p class="label">Saldo aman</p>
+                  <div class="isi-dampak">
+                    <div><small>Sekarang</small><p class="tnum" id="saldo-sebelum"></p></div>
+                    <span class="panah" id="panah-saldo" hidden>→</span>
+                    <div class="kanan"><small>Kalau dibeli</small><p class="tnum" id="saldo-sesudah"></p></div>
+                  </div>
+                  <p class="selisih" id="selisih-saldo" hidden></p>
+                </div>
+                <div class="kotak-dampak" id="dampak-limit">
+                  <p class="label">Sisa limit PayLater</p>
+                  <div class="isi-dampak">
+                    <div><small>Sekarang</small><p class="tnum" id="limit-sebelum"></p></div>
+                    <span class="panah" id="panah-limit" hidden>→</span>
+                    <div class="kanan"><small>Kalau dibeli</small><p class="tnum" id="limit-sesudah"></p></div>
+                  </div>
+                  <p class="selisih" id="selisih-limit" hidden></p>
+                </div>
+              </div>
+
+              <button class="tombol tombol-koral tombol-besar tombol-penuh" id="tombol-mulai-jeda" type="button" disabled>
+                <span id="ikon-mulai-jeda"></span> Mulai jeda 15 menit
+              </button>
+            </div>
+          </section>
+
+          <!-- Riwayat singkat -->
+          <section id="panel-riwayat" hidden>
+            <div class="kepala-halaman" style="margin-top: 2rem; margin-bottom: 0.75rem;">
+              <h1 style="font-size: 1.25rem;">Riwayat jeda</h1>
+            </div>
+            <ul class="daftar" id="daftar-riwayat"></ul>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Navigasi bawah mobile -->
+  <nav class="nav-bawah" aria-label="Navigasi utama">
+    <div class="dalam">
+      <a href="dashboard.html" data-nav="dashboard.html"><span class="ikon" id="ikon-bawah-dashboard"></span> Dashboard</a>
+      <a href="vault.html" data-nav="vault.html"><span class="ikon" id="ikon-bawah-vault"></span> Vault</a>
+      <a href="paylater.html" data-nav="paylater.html"><span class="ikon" id="ikon-bawah-paylater"></span> PayLater</a>
+      <a href="rewards.html" data-nav="rewards.html"><span class="ikon" id="ikon-bawah-rewards"></span> Reward</a>
+      <a href="settings.html" data-nav="settings.html"><span class="ikon" id="ikon-bawah-settings"></span> Pengaturan</a>
+    </div>
+  </nav>
+
+  <script src="js/app.js"></script>
+  <script src="js/vault.js"></script>
+</body>
+</html>
