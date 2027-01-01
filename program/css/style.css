@@ -984,3 +984,23 @@ button { font-family: inherit; cursor: pointer; }
 .baris-voucer .info .deskripsi { font-size: 0.75rem; color: var(--ink-500); }
 .baris-voucer .kanan { text-align: right; display: flex; flex-direction: column; align-items: flex-end; gap: 0.4rem; }
 .baris-voucer .biaya { font-size: 0.875rem; font-weight: 800; color: var(--honey-700); }
+
+/* Notifikasi tukar */
+.notifikasi {
+  position: fixed;
+  left: 1rem;
+  right: 1rem;
+  bottom: 6rem;
+  z-index: 50;
+  max-width: 28rem;
+  margin: 0 auto;
+  border-radius: 1rem;
+  background: var(--ink-900);
+  color: #fff;
+  padding: 1rem 1.25rem;
+  box-shadow: var(--bayang-pop);
+}
+@media (min-width: 640px) { .notifikasi { bottom: 2rem; } }
+.notifikasi .judul { display: flex; align-items: center; gap: 0.5rem; font-weight: 800; }
+.notifikasi .judul svg { color: var(--honey-300); }
+.notifikasi .isi { margin-top: 0.25rem; font-size: 0.875rem; color: rgba(255, 255, 255, 0.8); }
