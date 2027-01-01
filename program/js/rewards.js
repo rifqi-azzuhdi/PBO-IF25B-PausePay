@@ -102,4 +102,12 @@
 
         document.getElementById("poin-ditukar").textContent = data.poinDitukar;
     }
+
+    function tukar(v) {
+        if (data.poin < v.biaya) return;
+        data.poin -= v.biaya;
+        data.poinDitukar += v.biaya;
+        simpanData(data);
+        renderSemua();
+    }
 })
