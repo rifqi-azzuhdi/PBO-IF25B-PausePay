@@ -931,3 +931,10 @@ button { font-family: inherit; cursor: pointer; }
   background: var(--coral-50);
   color: var(--coral-700);
 }
+
+/* ============================================================
+   Halaman Habit & Reward
+   ============================================================ */
+.baris-poin { display: flex; align-items: center; gap: 0.75rem; }
+.baris-poin .label-poin { font-size: 0.875rem; font-weight: 700; color: var(--honey-700); }
+.baris-poin .nilai-poin { font-size: 1.875rem; font-weight: 800; letter-spacing: -0.02em; }
