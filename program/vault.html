@@ -122,5 +122,26 @@
                 <p class="judul">Waktu kamu sepadan 💭</p>
                 <p>Barang ini setara <strong id="jam-kerja"></strong> jam kerja kamu.</p>
               </div>
+
+              <div class="grid grid-2 dampak" id="grid-dampak" hidden>
+                <div class="kotak-dampak" id="dampak-saldo">
+                  <p class="label">Saldo aman</p>
+                  <div class="isi-dampak">
+                    <div><small>Sekarang</small><p class="tnum" id="saldo-sebelum"></p></div>
+                    <span class="panah" id="panah-saldo" hidden>→</span>
+                    <div class="kanan"><small>Kalau dibeli</small><p class="tnum" id="saldo-sesudah"></p></div>
+                  </div>
+                  <p class="selisih" id="selisih-saldo" hidden></p>
+                </div>
+                <div class="kotak-dampak" id="dampak-limit">
+                  <p class="label">Sisa limit PayLater</p>
+                  <div class="isi-dampak">
+                    <div><small>Sekarang</small><p class="tnum" id="limit-sebelum"></p></div>
+                    <span class="panah" id="panah-limit" hidden>→</span>
+                    <div class="kanan"><small>Kalau dibeli</small><p class="tnum" id="limit-sesudah"></p></div>
+                  </div>
+                  <p class="selisih" id="selisih-limit" hidden></p>
+                </div>
+              </div>
 </body>
 </html>
