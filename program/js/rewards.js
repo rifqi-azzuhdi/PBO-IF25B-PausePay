@@ -109,5 +109,16 @@
         data.poinDitukar += v.biaya;
         simpanData(data);
         renderSemua();
+
+        // Notifikasi
+        var notif = document.getElementById("notifikasi");
+        notif.hidden = false;
+        notif.innerHTML =
+            '<p class="judul">' + ikon("cek", 18) + ' Voucer "' + v.nama + '" ditukar! </p>' +
+            '<p class="isi">Ini hanya perayaan keberhasilanmu menahan diri.</p>';
+        clearTimeout(window._notifTimeout);
+        window._notifTimeout = setTimeout(function () { notif.hidden = true; }, 3500);
     }
-})
+
+    renderSemua();
+})();
