@@ -966,3 +966,13 @@ button { font-family: inherit; cursor: pointer; }
 .baris-capaian .emoji { font-size: 1.25rem; }
 .baris-capaian .label { flex: 1; font-weight: 700; }
 .baris-capaian .tanggal { font-size: 0.75rem; color: var(--ink-500); }
+
+.teks-simulasi {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--warn);
+}
+.teks-simulasi .ikon-kilau { display: inline-flex; }
