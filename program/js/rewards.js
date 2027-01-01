@@ -52,5 +52,32 @@
         document.getElementById("teks-nahan").textContent = "Kamu udah nahan diri " + batalTotal + "×";
         document.getElementById("teks-total-nahan").innerHTML =
             "Total ± <strong class='tnum'>" + uangDitahan.toLocaleString("id-ID") + "</strong> rupiah yang berhasil kamu tahan. Nggak buru-buru itu keren.";
+
+        // Pencapaian harian
+        var hariIni = todayISO();
+        var tercapai = data.capaian.some(function (a) { return a.tanggal === hariIni; });
+        document.getElementById("judul-capaian").textContent = tercapai ? "Tercapai hari ini ✓" : "Belum tercapai hari ini";
+        var lencana = document.getElementById("lencana-capaian");
+        lencana.className = "lencana " + (tercapai ? "lencana-aman" : "");
+        lencana.innerHTML = (tercapai ? ikon("cek", 13) + " " : "") + (tercapai ? "Sudah dicap" : "Menunggu");
+
+        var daftarCapaian = document.getElementById("daftar-capaian");
+        daftarCapaian.innerHTML = "";
+        if (data.capaian.length === 0) {
+            var liKosong = document.createElement("li");
+            liKosong.className = "kotak-kosong";
+            liKosong.textContent = "Belum ada cap. Mulai dengan menahan satu barang di Vault 🌱";
+            daftarCapaian.appendChild(liKosong);
+        } else {
+            data.capaian.forEach(function (a) {
+                var li = document.createElement("li");
+                li.className = "baris-capaian";
+                li.innerHTML =
+                    '<span class="emoji">' + a.emoji + '</span>' +
+                    '<span class="label">' + a.label + '</span>' +
+                    '<span class="tanggal">' + a.tanggal + "</span>";
+                daftarCapaian.appendChild(li);
+            });
+        }
     }
 })
