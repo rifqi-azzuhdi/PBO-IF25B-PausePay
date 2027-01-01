@@ -103,5 +103,19 @@
                 <label for="tautan">Tautan produk (opsional)</label>
                 <input id="tautan" type="url" inputmode="url" placeholder="https://…" />
               </div>
+
+              <div class="grid grid-2" style="margin-top: 1rem;">
+                <div class="medan">
+                  <label for="harga">Harga (Rp)</label>
+                  <input id="harga" type="text" inputmode="numeric" placeholder="620000" />
+                </div>
+                <div class="medan">
+                  <label>Mau bayar pakai apa?</label>
+                  <div class="grup-pilih grup-koral" id="grup-metode">
+                    <button type="button" data-metode="saldo" class="aktif">Saldo</button>
+                    <button type="button" data-metode="paylater">PayLater</button>
+                  </div>
+                </div>
+              </div>
 </body>
 </html>
