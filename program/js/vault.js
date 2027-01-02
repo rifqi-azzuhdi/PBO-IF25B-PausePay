@@ -2,15 +2,18 @@
    PausePay — logika halaman Vault (cooling-off)
    Timer jeda 15 menit, form barang, dan hasil keputusan.
    ============================================================ */
+
 (function () {
   if (!cekOnboarding()) return;
+
   var data = muatData();
   var sesi = muatSesi();
+
   // Mode demo: tambahkan ?demo=1 di URL supaya timer cuma 15 detik.
   var demo = new URLSearchParams(window.location.search).has("demo");
   var durasiDetik = demo ? DURASI_JEDA_DEMO : DURASI_JEDA;
 
-    // ---------- Elemen ---------
+  // ---------- Elemen ---------
   var el = {
     panelTimer: document.getElementById("panel-timer"),
     panelSelesai: document.getElementById("panel-selesai"),
@@ -49,9 +52,10 @@
     daftarRiwayat: document.getElementById("daftar-riwayat")
   };
 
-    var metode = "saldo";
+  var metode = "saldo";
   var intervalTimer = null;
   var sesiAktif = sesi;
+
   // ---------- Ikon & navigasi ---------
   var isiIkon = {
     "ikon-nav-dashboard": ["rumah", 20], "ikon-nav-vault": ["vault", 20],
@@ -61,33 +65,31 @@
     "ikon-bawah-paylater": ["kartu", 21], "ikon-bawah-rewards": ["hadiah", 21],
     "ikon-bawah-settings": ["setelan", 21]
   };
-
   Object.keys(isiIkon).forEach(function (id) {
     var node = document.getElementById(id);
     if (node) node.innerHTML = ikon(isiIkon[id][0], isiIkon[id][1]);
   });
-
-   });
   document.getElementById("ikon-mulai-jeda").innerHTML = ikon("jam", 20);
   document.getElementById("ikon-batal").innerHTML = ikon("silang", 18);
   document.getElementById("ikon-wishlist").innerHTML = ikon("hati", 18);
   tandaiNavAktif();
   terapkanKurangiAnimasi();
 
-   // Maskot & poin shell
+  // Maskot & poin shell
   document.getElementById("maskot-sisi").innerHTML = maskot("tenang", 40, "#E8A26D");
   document.getElementById("maskot-kepala").innerHTML = maskot("tenang", 34, "#E8A26D");
   document.getElementById("maskot-pesan").innerHTML = maskot("tenang", 44);
   document.getElementById("poin-kepala").textContent = data.poin + " poin";
   document.getElementById("teks-pesan").textContent = "Tarik napas dulu sebelum checkout, ya.";
 
-// ---------- Hitung harga & dampak ----------
-function hargaSekarang() { return angkaDariTeks(el.harga.value); }
+  // ---------- Hitung harga & dampak ----------
+  function hargaSekarang() { return angkaDariTeks(el.harga.value); }
 
- function perbaruiForm() {
+  function perbaruiForm() {
     var harga = hargaSekarang();
     var perJam = data.penghasilanPerJam || 0;
     var siap = el.namaBarang.value.trim().length > 0 && harga > 0;
+    
     // Konversi jam kerja
     if (harga > 0 && perJam > 0) {
       el.kotakJamKerja.hidden = false;
@@ -95,13 +97,16 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
     } else {
       el.kotakJamKerja.hidden = true;
     }
+
     // Dampak ke saldo & limit
     if (harga > 0) {
       el.gridDampak.hidden = false;
       var amanSebelum = saldoAman(data);
       var limitSebelum = sisaLimit(data);
+
       el.saldoSebelum.textContent = formatRupiah(amanSebelum);
       el.limitSebelum.textContent = formatRupiah(limitSebelum);
+
       // saldo terdampak hanya jika bayar pakai saldo
       var pakaiSaldo = metode === "saldo";
       el.dampakSaldo.classList.toggle("terdampak", pakaiSaldo);
@@ -111,6 +116,7 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
         el.saldoSesudah.textContent = formatRupiah(amanSebelum - harga);
         el.selisihSaldo.textContent = "− " + formatRupiah(harga) + " dari saldo aman";
       }
+
       var pakaiPaylater = metode === "paylater";
       el.dampakLimit.classList.toggle("terdampak", pakaiPaylater);
       el.panahLimit.hidden = !pakaiPaylater;
@@ -123,16 +129,18 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
       el.gridDampak.hidden = true;
     }
 
-     el.tombolMulaiJeda.disabled = !siap;
+    el.tombolMulaiJeda.disabled = !siap;
   }
+
   // ---------- Mulai jeda ---------
   function mulaiJeda() {
     var harga = hargaSekarang();
     if (!el.namaBarang.value.trim() || harga <= 0) return;
+
     sesiAktif = {
       id: buatId("c"),
       nama: el.namaBarang.value.trim(),
-       url: el.tautan.value.trim(),
+      url: el.tautan.value.trim(),
       harga: harga,
       metode: metode,
       mulai: Date.now(),
@@ -142,6 +150,7 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
     tampilkanTimer();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
+
   // ---------- Tampilkan panel ---------
   function tampilkanTimer() {
     el.panelTimer.hidden = false;
@@ -151,6 +160,7 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
     el.maskotTimer.innerHTML = maskot("tenang", 84);
     el.deskripsiTimer.innerHTML =
       "<strong>" + sesiAktif.nama + "</strong> — <span class='tnum'>" + formatRupiah(sesiAktif.harga) + "</span>. Kamu nggak harus buru-buru memutuskan.";
+
     jalankanTimer();
   }
 
@@ -164,7 +174,7 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
       "<strong>" + sesiAktif.nama + "</strong> — <span class='tnum'>" + formatRupiah(sesiAktif.harga) + "</span>. Sekarang keputusan ada di tanganmu.";
   }
 
-   function tampilkanForm() {
+  function tampilkanForm() {
     el.panelTimer.hidden = true;
     el.panelSelesai.hidden = true;
     el.panelForm.hidden = false;
@@ -181,12 +191,13 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
         if (item.hasil === "batal") hasil = '<span class="lencana lencana-aman">' + ikon("cek", 14) + " Dibatalkan</span>";
         else if (item.hasil === "wishlist") hasil = '<span class="lencana lencana-grape">' + ikon("hati", 14) + " Wishlist</span>";
         else hasil = '<span class="lencana">Dibeli</span>';
+
         var li = document.createElement("li");
         li.className = "baris-riwayat";
         li.innerHTML =
           '<div><p class="nama">' + item.nama + '</p><p class="tnum jumlah">' + formatRupiah(item.harga) + "</p></div>" + hasil;
         el.daftarRiwayat.appendChild(li);
-        });
+      });
     } else {
       el.panelRiwayat.hidden = true;
     }
@@ -202,10 +213,12 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
       '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="var(--cream-200)" stroke-width="12"/>' +
       '<circle id="busur" cx="90" cy="90" r="' + r + '" fill="none" stroke="var(--coral-500)" stroke-width="12" stroke-linecap="round" ' +
       'stroke-dasharray="0 ' + keliling + '" transform="rotate(-90 90 90)"/>';
+
     function tik() {
       var sekarang = Date.now();
       var totalMs = durasiDetik * 1000;
       var sisa = sesiAktif.selesai - sekarang;
+      
       if (sisa <= 0) {
         clearInterval(intervalTimer);
         intervalTimer = null;
@@ -217,20 +230,24 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
         el.tombolPilih.textContent = "Pilih langkahku";
         return;
       }
+
       var sisaDetik = Math.ceil(sisa / 1000);
       var menit = Math.floor(sisaDetik / 60);
       var detik = sisaDetik % 60;
       el.angkaTimer.textContent =
         String(menit).padStart(2, "0") + ":" + String(detik).padStart(2, "0");
+
       var berjalan = Math.min(totalMs, sekarang - sesiAktif.mulai);
       var progress = berjalan / totalMs;
       document.getElementById("busur").setAttribute(
         "stroke-dasharray",
         Math.round(keliling * progress) + " " + keliling
       );
+
       var idx = Math.floor((berjalan / 1000) / 4) % PESAN_TENANG.length;
       el.pesanTimer.textContent = "“" + PESAN_TENANG[idx] + "”";
     }
+
     tik();
     intervalTimer = setInterval(tik, 250);
   }
@@ -256,22 +273,11 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
         data.capaian.unshift({
           id: buatId("a"),
           label: "Menahan diri dari " + sesiAktif.nama,
-          emoji: " ",
+          emoji: "🧘‍♀️",
           tanggal: hariIni
         });
       }
       simpanData(data);
-    } else if (hasil === "wishlist") {
-      data.riwayatJeda.unshift(finalItem);
-      data.wishlist.unshift({
-        id: buatId("w"),
-        nama: sesiAktif.nama,
-        url: sesiAktif.url,
-        harga: sesiAktif.harga,
-        ditambah: Date.now()
-      });
-    }
-    simpanData(data);
     } else if (hasil === "wishlist") {
       data.riwayatJeda.unshift(finalItem);
       data.wishlist.unshift({
@@ -291,14 +297,15 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
       window.location.href = "beli.html";
       return;
     }
+
     simpanSesi(null);
     sesiAktif = null;
     data = muatData();
     tampilkanForm();
     window.scrollTo({ top: 0, behavior: "smooth" });
-   }
+  }
 
-   // ---------- Event ---------
+  // ---------- Event ---------
   el.namaBarang.addEventListener("input", perbaruiForm);
   el.tautan.addEventListener("input", perbaruiForm);
   el.harga.addEventListener("input", perbaruiForm);
@@ -320,9 +327,11 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
     tampilkanForm();
     window.scrollTo({ top: 0, behavior: "smooth" });
   });
+
   el.tombolPilih.addEventListener("click", function () {
     if (!el.tombolPilih.disabled) tampilkanSelesai();
   });
+
   el.tombolBatal.addEventListener("click", function () { selesaikan("batal"); });
   el.tombolWishlist.addEventListener("click", function () { selesaikan("wishlist"); });
   el.tombolBeli.addEventListener("click", function () { selesaikan("beli"); });
@@ -337,5 +346,6 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
   } else {
     tampilkanForm();
   }
+
   perbaruiForm();
 })();
