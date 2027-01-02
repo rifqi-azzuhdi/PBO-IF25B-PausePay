@@ -163,3 +163,10 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
     el.deskripsiSelesai.innerHTML =
       "<strong>" + sesiAktif.nama + "</strong> — <span class='tnum'>" + formatRupiah(sesiAktif.harga) + "</span>. Sekarang keputusan ada di tanganmu.";
   }
+
+   function tampilkanForm() {
+    el.panelTimer.hidden = true;
+    el.panelSelesai.hidden = true;
+    el.panelForm.hidden = false;
+    tampilkanRiwayat();
+  }
