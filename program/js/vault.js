@@ -312,3 +312,19 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
       perbaruiForm();
     });
   });
+
+  el.tombolBatalkanJeda.addEventListener("click", function () {
+    if (intervalTimer) clearInterval(intervalTimer);
+    simpanSesi(null);
+    sesiAktif = null;
+    tampilkanForm();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  el.tombolPilih.addEventListener("click", function () {
+    if (!el.tombolPilih.disabled) tampilkanSelesai();
+  });
+  el.tombolBatal.addEventListener("click", function () { selesaikan("batal"); });
+  el.tombolWishlist.addEventListener("click", function () { selesaikan("wishlist"); });
+  el.tombolBeli.addEventListener("click", function () { selesaikan("beli"); });
+
+  
