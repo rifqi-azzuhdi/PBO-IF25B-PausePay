@@ -153,3 +153,13 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
       "<strong>" + sesiAktif.nama + "</strong> — <span class='tnum'>" + formatRupiah(sesiAktif.harga) + "</span>. Kamu nggak harus buru-buru memutuskan.";
     jalankanTimer();
   }
+
+  function tampilkanSelesai() {
+    el.panelTimer.hidden = true;
+    el.panelSelesai.hidden = false;
+    el.panelForm.hidden = true;
+    el.panelRiwayat.hidden = true;
+    el.maskotSelesai.innerHTML = maskot("tenang", 96);
+    el.deskripsiSelesai.innerHTML =
+      "<strong>" + sesiAktif.nama + "</strong> — <span class='tnum'>" + formatRupiah(sesiAktif.harga) + "</span>. Sekarang keputusan ada di tanganmu.";
+  }
