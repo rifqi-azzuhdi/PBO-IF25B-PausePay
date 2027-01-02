@@ -139,4 +139,17 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
       selesai: Date.now() + durasiDetik * 1000
     };
     simpanSesi(sesiAktif);
-    
+    tampilkanTimer();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  // ---------- Tampilkan panel ---------
+  function tampilkanTimer() {
+    el.panelTimer.hidden = false;
+    el.panelSelesai.hidden = true;
+    el.panelForm.hidden = true;
+    el.panelRiwayat.hidden = true;
+    el.maskotTimer.innerHTML = maskot("tenang", 84);
+    el.deskripsiTimer.innerHTML =
+      "<strong>" + sesiAktif.nama + "</strong> — <span class='tnum'>" + formatRupiah(sesiAktif.harga) + "</span>. Kamu nggak harus buru-buru memutuskan.";
+    jalankanTimer();
+  }
