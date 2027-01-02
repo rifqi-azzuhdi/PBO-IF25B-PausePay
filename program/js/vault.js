@@ -66,3 +66,12 @@
     var node = document.getElementById(id);
     if (node) node.innerHTML = ikon(isiIkon[id][0], isiIkon[id][1]);
   });
+
+   });
+  document.getElementById("ikon-mulai-jeda").innerHTML = ikon("jam", 20);
+  document.getElementById("ikon-batal").innerHTML = ikon("silang", 18);
+  document.getElementById("ikon-wishlist").innerHTML = ikon("hati", 18);
+  tandaiNavAktif();
+  terapkanKurangiAnimasi();
+
+  
