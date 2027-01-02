@@ -270,3 +270,30 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
         harga: sesiAktif.harga,
         ditambah: Date.now()
       });
+    }
+    simpanData(data);
+    } else if (hasil === "wishlist") {
+      data.riwayatJeda.unshift(finalItem);
+      data.wishlist.unshift({
+        id: buatId("w"),
+        nama: sesiAktif.nama,
+        url: sesiAktif.url,
+        harga: sesiAktif.harga,
+        ditambah: Date.now()
+      });
+      simpanData(data);
+    } else if (hasil === "beli") {
+      // Tetap beli: catat pengeluaran. Label emosi diisi di halaman beli.html.
+      data.riwayatJeda.unshift(finalItem);
+      simpanData(data);
+      simpanSesi(null);
+      sessionStorage.setItem("pausepay-beli", JSON.stringify(sesiAktif));
+      window.location.href = "beli.html";
+      return;
+    }
+    simpanSesi(null);
+    sesiAktif = null;
+    data = muatData();
+    tampilkanForm();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+   }
