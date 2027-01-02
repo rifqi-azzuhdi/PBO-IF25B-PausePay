@@ -80,3 +80,6 @@
   document.getElementById("maskot-pesan").innerHTML = maskot("tenang", 44);
   document.getElementById("poin-kepala").textContent = data.poin + " poin";
   document.getElementById("teks-pesan").textContent = "Tarik napas dulu sebelum checkout, ya.";
+
+// ---------- Hitung harga & dampak ----------
+function hargaSekarang() { return angkaDariTeks(el.harga.value); }
