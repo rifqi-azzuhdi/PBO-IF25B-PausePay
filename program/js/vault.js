@@ -9,3 +9,42 @@
   // Mode demo: tambahkan ?demo=1 di URL supaya timer cuma 15 detik.
   var demo = new URLSearchParams(window.location.search).has("demo");
   var durasiDetik = demo ? DURASI_JEDA_DEMO : DURASI_JEDA;
+
+    // ---------- Elemen ---------
+  var el = {
+    panelTimer: document.getElementById("panel-timer"),
+    panelSelesai: document.getElementById("panel-selesai"),
+    panelForm: document.getElementById("panel-form"),
+    panelRiwayat: document.getElementById("panel-riwayat"),
+    maskotTimer: document.getElementById("maskot-timer"),
+    maskotSelesai: document.getElementById("maskot-selesai"),
+    judulTimer: document.getElementById("judul-timer"),
+    deskripsiTimer: document.getElementById("deskripsi-timer"),
+    angkaTimer: document.getElementById("angka-timer"),
+    pesanTimer: document.getElementById("pesan-timer"),
+    tombolPilih: document.getElementById("tombol-pilih"),
+    tombolBatalkanJeda: document.getElementById("tombol-batalkan-jeda"),
+    deskripsiSelesai: document.getElementById("deskripsi-selesai"),
+    tombolBatal: document.getElementById("tombol-batal"),
+    tombolWishlist: document.getElementById("tombol-wishlist"),
+    tombolBeli: document.getElementById("tombol-beli"),
+    namaBarang: document.getElementById("nama-barang"),
+    tautan: document.getElementById("tautan"),
+    harga: document.getElementById("harga"),
+    grupMetode: document.getElementById("grup-metode"),
+    kotakJamKerja: document.getElementById("kotak-jam-kerja"),
+    jamKerja: document.getElementById("jam-kerja"),
+    gridDampak: document.getElementById("grid-dampak"),
+    dampakSaldo: document.getElementById("dampak-saldo"),
+    dampakLimit: document.getElementById("dampak-limit"),
+    saldoSebelum: document.getElementById("saldo-sebelum"),
+    saldoSesudah: document.getElementById("saldo-sesudah"),
+    panahSaldo: document.getElementById("panah-saldo"),
+    selisihSaldo: document.getElementById("selisih-saldo"),
+    limitSebelum: document.getElementById("limit-sebelum"),
+    limitSesudah: document.getElementById("limit-sesudah"),
+    panahLimit: document.getElementById("panah-limit"),
+    selisihLimit: document.getElementById("selisih-limit"),
+    tombolMulaiJeda: document.getElementById("tombol-mulai-jeda"),
+    daftarRiwayat: document.getElementById("daftar-riwayat")
+  };
