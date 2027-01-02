@@ -234,3 +234,39 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
     tik();
     intervalTimer = setInterval(tik, 250);
   }
+
+  // ---------- Hasil keputusan ---------
+  function selesaikan(hasil) {
+    var finalItem = {
+      id: sesiAktif.id,
+      nama: sesiAktif.nama,
+      url: sesiAktif.url,
+      harga: sesiAktif.harga,
+      metode: sesiAktif.metode,
+      mulai: sesiAktif.mulai,
+      hasil: hasil
+    };
+
+    if (hasil === "batal") {
+      var hariIni = todayISO();
+      var sudahDicap = data.capaian.some(function (a) { return a.tanggal === hariIni; });
+      data.poin += POIN_PER_BATAL;
+      data.riwayatJeda.unshift(finalItem);
+      if (!sudahDicap) {
+        data.capaian.unshift({
+          id: buatId("a"),
+          label: "Menahan diri dari " + sesiAktif.nama,
+          emoji: " ",
+          tanggal: hariIni
+        });
+      }
+      simpanData(data);
+    } else if (hasil === "wishlist") {
+      data.riwayatJeda.unshift(finalItem);
+      data.wishlist.unshift({
+        id: buatId("w"),
+        nama: sesiAktif.nama,
+        url: sesiAktif.url,
+        harga: sesiAktif.harga,
+        ditambah: Date.now()
+      });
