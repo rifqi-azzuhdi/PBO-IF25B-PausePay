@@ -74,4 +74,9 @@
   tandaiNavAktif();
   terapkanKurangiAnimasi();
 
-  
+   // Maskot & poin shell
+  document.getElementById("maskot-sisi").innerHTML = maskot("tenang", 40, "#E8A26D");
+  document.getElementById("maskot-kepala").innerHTML = maskot("tenang", 34, "#E8A26D");
+  document.getElementById("maskot-pesan").innerHTML = maskot("tenang", 44);
+  document.getElementById("poin-kepala").textContent = data.poin + " poin";
+  document.getElementById("teks-pesan").textContent = "Tarik napas dulu sebelum checkout, ya.";
