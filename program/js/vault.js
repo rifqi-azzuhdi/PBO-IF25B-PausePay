@@ -327,4 +327,15 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
   el.tombolWishlist.addEventListener("click", function () { selesaikan("wishlist"); });
   el.tombolBeli.addEventListener("click", function () { selesaikan("beli"); });
 
-  
+  // ---------- Keadaan awal ---------
+  // Kalau ada sesi tersimpan dan belum selesai -> lanjut timer.
+  if (sesiAktif && Date.now() < sesiAktif.selesai) {
+    tampilkanTimer();
+  } else if (sesiAktif && Date.now() >= sesiAktif.selesai) {
+    // Sesi sudah selesai saat halaman dibuka -> tampilkan ringkasan.
+    tampilkanSelesai();
+  } else {
+    tampilkanForm();
+  }
+  perbaruiForm();
+})();
