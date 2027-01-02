@@ -83,3 +83,42 @@
 
 // ---------- Hitung harga & dampak ----------
 function hargaSekarang() { return angkaDariTeks(el.harga.value); }
+
+ function perbaruiForm() {
+    var harga = hargaSekarang();
+    var perJam = data.penghasilanPerJam || 0;
+    var siap = el.namaBarang.value.trim().length > 0 && harga > 0;
+    // Konversi jam kerja
+    if (harga > 0 && perJam > 0) {
+      el.kotakJamKerja.hidden = false;
+      el.jamKerja.textContent = formatJam(hargaKeJamKerja(harga, perJam));
+    } else {
+      el.kotakJamKerja.hidden = true;
+    }
+    // Dampak ke saldo & limit
+    if (harga > 0) {
+      el.gridDampak.hidden = false;
+      var amanSebelum = saldoAman(data);
+      var limitSebelum = sisaLimit(data);
+      el.saldoSebelum.textContent = formatRupiah(amanSebelum);
+      el.limitSebelum.textContent = formatRupiah(limitSebelum);
+      // saldo terdampak hanya jika bayar pakai saldo
+      var pakaiSaldo = metode === "saldo";
+      el.dampakSaldo.classList.toggle("terdampak", pakaiSaldo);
+      el.panahSaldo.hidden = !pakaiSaldo;
+      el.selisihSaldo.hidden = !pakaiSaldo;
+      if (pakaiSaldo) {
+        el.saldoSesudah.textContent = formatRupiah(amanSebelum - harga);
+        el.selisihSaldo.textContent = "− " + formatRupiah(harga) + " dari saldo aman";
+      }
+      var pakaiPaylater = metode === "paylater";
+      el.dampakLimit.classList.toggle("terdampak", pakaiPaylater);
+      el.panahLimit.hidden = !pakaiPaylater;
+      el.selisihLimit.hidden = !pakaiPaylater;
+      if (pakaiPaylater) {
+        el.limitSesudah.textContent = formatRupiah(Math.max(0, limitSebelum - harga));
+        el.selisihLimit.textContent = "− " + formatRupiah(harga) + " dari sisa limit";
+      }
+    } else {
+      el.gridDampak.hidden = true;
+    }
