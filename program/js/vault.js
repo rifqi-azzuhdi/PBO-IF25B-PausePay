@@ -61,3 +61,8 @@
     "ikon-bawah-paylater": ["kartu", 21], "ikon-bawah-rewards": ["hadiah", 21],
     "ikon-bawah-settings": ["setelan", 21]
   };
+
+  Object.keys(isiIkon).forEach(function (id) {
+    var node = document.getElementById(id);
+    if (node) node.innerHTML = ikon(isiIkon[id][0], isiIkon[id][1]);
+  });
