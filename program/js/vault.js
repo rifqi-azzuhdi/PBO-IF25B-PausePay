@@ -303,3 +303,12 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
   el.tautan.addEventListener("input", perbaruiForm);
   el.harga.addEventListener("input", perbaruiForm);
   el.tombolMulaiJeda.addEventListener("click", mulaiJeda);
+  el.grupMetode.querySelectorAll("button").forEach(function (tombol) {
+    tombol.addEventListener("click", function () {
+      metode = tombol.getAttribute("data-metode");
+      el.grupMetode.querySelectorAll("button").forEach(function (b) {
+        b.classList.toggle("aktif", b === tombol);
+      });
+      perbaruiForm();
+    });
+  });
