@@ -48,3 +48,16 @@
     tombolMulaiJeda: document.getElementById("tombol-mulai-jeda"),
     daftarRiwayat: document.getElementById("daftar-riwayat")
   };
+
+    var metode = "saldo";
+  var intervalTimer = null;
+  var sesiAktif = sesi;
+  // ---------- Ikon & navigasi ---------
+  var isiIkon = {
+    "ikon-nav-dashboard": ["rumah", 20], "ikon-nav-vault": ["vault", 20],
+    "ikon-nav-paylater": ["kartu", 20], "ikon-nav-rewards": ["hadiah", 20],
+    "ikon-nav-settings": ["setelan", 20],
+    "ikon-bawah-dashboard": ["rumah", 21], "ikon-bawah-vault": ["vault", 21],
+    "ikon-bawah-paylater": ["kartu", 21], "ikon-bawah-rewards": ["hadiah", 21],
+    "ikon-bawah-settings": ["setelan", 21]
+  };
