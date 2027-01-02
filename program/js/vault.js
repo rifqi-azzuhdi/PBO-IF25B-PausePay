@@ -122,3 +122,21 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
     } else {
       el.gridDampak.hidden = true;
     }
+
+     el.tombolMulaiJeda.disabled = !siap;
+  }
+  // ---------- Mulai jeda ---------
+  function mulaiJeda() {
+    var harga = hargaSekarang();
+    if (!el.namaBarang.value.trim() || harga <= 0) return;
+    sesiAktif = {
+      id: buatId("c"),
+      nama: el.namaBarang.value.trim(),
+       url: el.tautan.value.trim(),
+      harga: harga,
+      metode: metode,
+      mulai: Date.now(),
+      selesai: Date.now() + durasiDetik * 1000
+    };
+    simpanSesi(sesiAktif);
+    
