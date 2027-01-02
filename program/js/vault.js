@@ -297,3 +297,9 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
     tampilkanForm();
     window.scrollTo({ top: 0, behavior: "smooth" });
    }
+
+   // ---------- Event ---------
+  el.namaBarang.addEventListener("input", perbaruiForm);
+  el.tautan.addEventListener("input", perbaruiForm);
+  el.harga.addEventListener("input", perbaruiForm);
+  el.tombolMulaiJeda.addEventListener("click", mulaiJeda);
