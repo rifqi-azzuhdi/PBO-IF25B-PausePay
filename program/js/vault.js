@@ -170,3 +170,24 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
     el.panelForm.hidden = false;
     tampilkanRiwayat();
   }
+
+  function tampilkanRiwayat() {
+    var riwayat = data.riwayatJeda;
+    if (riwayat.length > 0) {
+      el.panelRiwayat.hidden = false;
+      el.daftarRiwayat.innerHTML = "";
+      riwayat.slice(0, 5).forEach(function (item) {
+        var hasil = "";
+        if (item.hasil === "batal") hasil = '<span class="lencana lencana-aman">' + ikon("cek", 14) + " Dibatalkan</span>";
+        else if (item.hasil === "wishlist") hasil = '<span class="lencana lencana-grape">' + ikon("hati", 14) + " Wishlist</span>";
+        else hasil = '<span class="lencana">Dibeli</span>';
+        var li = document.createElement("li");
+        li.className = "baris-riwayat";
+        li.innerHTML =
+          '<div><p class="nama">' + item.nama + '</p><p class="tnum jumlah">' + formatRupiah(item.harga) + "</p></div>" + hasil;
+        el.daftarRiwayat.appendChild(li);
+        });
+    } else {
+      el.panelRiwayat.hidden = true;
+    }
+  }
