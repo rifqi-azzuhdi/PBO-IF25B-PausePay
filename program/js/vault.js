@@ -191,3 +191,46 @@ function hargaSekarang() { return angkaDariTeks(el.harga.value); }
       el.panelRiwayat.hidden = true;
     }
   }
+
+  // ---------- Timer ---------
+  function jalankanTimer() {
+    if (intervalTimer) clearInterval(intervalTimer);
+    var svg = document.getElementById("svg-timer");
+    var r = (180 - 12) / 2;
+    var keliling = 2 * Math.PI * r;
+    svg.innerHTML =
+      '<circle cx="90" cy="90" r="' + r + '" fill="none" stroke="var(--cream-200)" stroke-width="12"/>' +
+      '<circle id="busur" cx="90" cy="90" r="' + r + '" fill="none" stroke="var(--coral-500)" stroke-width="12" stroke-linecap="round" ' +
+      'stroke-dasharray="0 ' + keliling + '" transform="rotate(-90 90 90)"/>';
+    function tik() {
+      var sekarang = Date.now();
+      var totalMs = durasiDetik * 1000;
+      var sisa = sesiAktif.selesai - sekarang;
+      if (sisa <= 0) {
+        clearInterval(intervalTimer);
+        intervalTimer = null;
+        document.getElementById("angka-timer").textContent = "00:00";
+        document.getElementById("busur").setAttribute("stroke-dasharray", keliling + " " + keliling);
+        el.judulTimer.textContent = "Jeda selesai!";
+        el.maskotTimer.innerHTML = maskot("senang", 84);
+        el.tombolPilih.disabled = false;
+        el.tombolPilih.textContent = "Pilih langkahku";
+        return;
+      }
+      var sisaDetik = Math.ceil(sisa / 1000);
+      var menit = Math.floor(sisaDetik / 60);
+      var detik = sisaDetik % 60;
+      el.angkaTimer.textContent =
+        String(menit).padStart(2, "0") + ":" + String(detik).padStart(2, "0");
+      var berjalan = Math.min(totalMs, sekarang - sesiAktif.mulai);
+      var progress = berjalan / totalMs;
+      document.getElementById("busur").setAttribute(
+        "stroke-dasharray",
+        Math.round(keliling * progress) + " " + keliling
+      );
+      var idx = Math.floor((berjalan / 1000) / 4) % PESAN_TENANG.length;
+      el.pesanTimer.textContent = "“" + PESAN_TENANG[idx] + "”";
+    }
+    tik();
+    intervalTimer = setInterval(tik, 250);
+  }
